@@ -237,7 +237,7 @@
   @media (max-width:700px){.aiWrap{aspect-ratio:5/4}}
   #aiStage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
   #aiStage>*{position:absolute;left:0;top:0;will-change:transform,opacity}
-  .ai-floor{width:1200px;height:2px;background:rgba(47,58,79,.12);transform:translate(40px,650px)}
+  .ai-floor{display:none}
   .lane{height:2px;background:rgba(47,58,79,.10)}
   .lane:before{content:"";position:absolute;left:-4px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--lc)}
   .gate{width:0;height:350px;border-left:3px dashed rgba(217,119,87,.55);transform-origin:50% 100%}
@@ -299,7 +299,7 @@
   .ai-me img{position:absolute;inset:0;width:100%;height:100%;opacity:0;user-select:none;-webkit-user-drag:none}
   .ai-me[data-pose=idle] img[data-p=idle],.ai-me[data-pose=think] img[data-p=think],.ai-me[data-pose=ok] img[data-p=ok],.ai-me[data-pose=back] img[data-p=back],
   .ai-me[data-pose=back2] img[data-p=back2],.ai-me[data-pose=pointL] img[data-p=pointL],.ai-me[data-pose=point] img[data-p=point],.ai-me[data-pose=sit] img[data-p=sit]{opacity:1}
-  .ai-me:after{content:"";position:absolute;left:31%;right:31%;bottom:-7px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,15,.3),transparent);z-index:-1}
+  .ai-me:after{content:"";position:absolute;left:24%;right:24%;bottom:-10px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,15,.42),rgba(60,35,15,.16) 60%,transparent);z-index:-1}
   .ai-me .mark{position:absolute;left:50%;top:-24%;translate:-50% 0;font-size:46px;font-weight:800;line-height:1;color:#2f3a4f;opacity:0;transform:scale(.4);
     transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
   .ai-me .mark.on{opacity:1;transform:none}
@@ -318,6 +318,15 @@
   #aiNew:hover{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.35))}
   #aiNew:active{transform:scale(.96)}
   #aiNew:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D97757;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(217,119,87,.18)}
+  /* until it is first pressed: a breathing ring + a small "try it" tag that bobs under the button */
+  #aiNew{position:relative;z-index:5}
+  #aiNew.show:not(.used){animation:aiCall 1.6s ease-out infinite}
+  @keyframes aiCall{0%{box-shadow:0 6px 20px rgba(120,70,40,.12),0 0 0 0 rgba(217,119,87,.55)}70%,100%{box-shadow:0 6px 20px rgba(120,70,40,.12),0 0 0 14px rgba(217,119,87,0)}}
+  #aiNew:after{content:"직접 눌러 보세요 ☝";position:absolute;right:6px;top:calc(100% + 10px);white-space:nowrap;font-size:12px;font-weight:700;color:#fff;
+    background:#D97757;border-radius:8px;padding:5px 9px;pointer-events:none;opacity:0;transition:opacity .3s}
+  #aiNew.show:not(.used):after{opacity:1;animation:aiBob 1.2s ease-in-out infinite}
+  @keyframes aiBob{50%{transform:translateY(-5px)}}
+  @media (prefers-reduced-motion:reduce){#aiNew.show:not(.used),#aiNew.show:not(.used):after{animation:none}}
   @media (max-width:700px){#aiNew{font-size:12px;padding:5px 10px 5px 9px}#aiNew:before{width:6px;height:6px;margin-right:5px}}
   .it.born:after{content:"";position:absolute;inset:-8px;border-radius:14px;border:3px solid var(--lc);animation:born .8s ease-out forwards;pointer-events:none}
   @keyframes born{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
@@ -992,7 +1001,7 @@ onScroll();
    if(nextAuto[i]==null)nextAuto[i]=born[i]+1500;
    while(lc>=nextAuto[i]){const fast=t>=27900;spawn(0,false,0,{lane:i,v:fast?1.05:.4});nextAuto[i]+=fast?260:1300;}}}
  function flush(){if(!held.length||t<BUSY[1])return;held.splice(0).forEach(([n,k],i)=>spawn(n,k,i*350));newBtn.textContent=btnLabel;}
- newBtn.addEventListener('click',()=>{reqNo++;const nk=reqNo===1||(reqNo-1)%5===0; // 1st request, then every 5 more (6th), two new kinds at most
+ newBtn.addEventListener('click',()=>{newBtn.classList.add('used');reqNo++;const nk=reqNo===1||(reqNo-1)%5===0; // 1st request, then every 5 more (6th), two new kinds at most
    const storyBusy=!reduce&&t>=BUSY[0]&&t<BUSY[1];
    if(storyBusy||held.length){if(nk&&reqNo===1)newCap=6;held.push([reqNo,nk]);newBtn.textContent=`${btnLabel} · 대기 ${held.length}`;return;}
    spawn(reqNo,nk,0);});
@@ -1002,7 +1011,7 @@ onScroll();
  fit();addEventListener('resize',()=>{fit();draw(Math.min(t,END+400));});
  if(reduce){t=END+400;draw(t);}
  function reset(){cancelAnimationFrame(raf);cancelAnimationFrame(lraf);raf=lraf=0;
-   extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;nextAuto.length=0;newBtn.textContent=btnLabel;
+   extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;nextAuto.length=0;newBtn.textContent=btnLabel;newBtn.classList.remove('used');
    while(lanes.length>5){lanes.pop().remove();piles.pop().remove();tallies.pop().remove();LY.pop();}born.length=0;C.length=5;t=0;lc=0;capIdx=-1;draw(0);}
  let gone=false;   // set once chapter 2 has completely left the screen
  // scrolling is held until the story reaches its 3rd step (기술로 구현, 6 s), so the opening is seen in full
