@@ -208,8 +208,8 @@
   /* CAREER: the screen is pinned and scrolling down slides the projects sideways — loud colours, one per project, and each panel pops in as it arrives */
   #career{padding:0!important;height:calc(100svh + var(--n) * 70svh);background:#14183a}
   .cvPin{position:sticky;top:0;height:100svh;overflow:hidden}
-  .cvTrack{display:flex;height:100%;will-change:transform}
-  .cvP{flex:0 0 100vw;height:100%;box-sizing:border-box;background:var(--pc);color:var(--pf);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  .cvTrack{position:relative;height:100%}
+  .cvP{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;background:var(--pc);color:var(--pf);overflow:hidden;will-change:transform;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
     align-content:center;gap:clamp(24px,5vw,90px);padding:clamp(70px,10svh,120px) clamp(24px,7vw,130px)}
   .cvIntro{display:flex;flex-direction:column;justify-content:center}
   .cvIntro h2{position:relative;align-self:flex-start;font-size:clamp(48px,7.5vw,120px);line-height:1.05;letter-spacing:-.035em;margin:0 0 clamp(36px,5svh,56px);padding-bottom:0}
@@ -253,6 +253,13 @@
   .cvShot figcaption{font-size:11px;opacity:.7;margin-top:12px;text-align:right}.cvShot figcaption a{color:inherit;text-decoration:none}
   .cvSide{align-self:center}.cvSide .cvHead{margin-bottom:clamp(18px,3svh,30px)}
   .cvSide .cvHead h3{font-size:clamp(36px,4.4vw,72px)}
+  /* JUVIS: S-line body curves (an hourglass silhouette) drawn from top to bottom behind the panel */
+  .cvCurve{position:absolute;left:clamp(24px,7vw,130px);top:0;height:100%;width:min(42vw,620px);pointer-events:none;fill:none;stroke:var(--pf);stroke-linecap:round}
+  .cvCurve path{stroke-width:5;opacity:.5;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;transition:stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1) .2s}
+  .cvCurve path.thin{stroke-width:2;opacity:.3;transition-delay:.45s}
+  .cvJuvis.on .cvCurve path{stroke-dashoffset:0}
+  .cvJuvis>*:not(.cvCurve){position:relative}
+  .cvJuvis>.cvNo{position:absolute}
   /* pop-in when a panel arrives (class .on is set by the script) */
   .cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1)}
   .cvP h3{transform:translateY(40px) scale(.92);transform-origin:0 100%}
@@ -262,7 +269,7 @@
   .cvP.on .cvRow:nth-child(4){transition-delay:.34s}.cvP.on .cvRow:nth-child(5){transition-delay:.40s}.cvP.on .cvRow:nth-child(6){transition-delay:.46s}
   .cvP.on .cvNo{transform:none;opacity:.6}
   @media (max-width:800px){.cvP{grid-template-columns:1fr;align-content:center;gap:22px}.cvRow{grid-template-columns:48px 1fr;padding:9px 0}}
-  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvNo{transition:none!important}.cvIntro.on .cvStamp{animation:none;opacity:.95;transform:none}.cvIntro.on h2{animation:none}}
+  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvNo,.cvCurve path{transition:none!important}.cvIntro.on .cvStamp{animation:none;opacity:.95;transform:none}.cvIntro.on h2{animation:none}}
   /* ===== ABOUT: 17-second story — a pile of information → think → Claude → sort & send out → errors come back → fixed, out again ===== */
   #about{position:relative}
   /* chapter 2 fills exactly one screen (nothing else visible) and the page snaps to it when you scroll close */
@@ -497,7 +504,13 @@
         <div class="cvSide"><div class="cvHead"><h3 data-k="k1.t">프로젝트 한강</h3><p data-k="k1.s">국민은행 CBDC 디지털 예금토큰·바우처 플랫폼</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k1.when">2026.08 ~ 현재</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k1.co">(주)아톤 · 프리랜서</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k1.cl">국민은행 DT추진부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k1.duty">CBDC 통화관리, 예금토큰 발행관리, 플랫폼 백엔드·관리자 화면 관리, 소스 관리, 송금·결제 테스트</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k1.res">전기차 충전 보조금 바우처, 한국전력 시설부담금 납부 등 실거래 사업 연계</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k1.tech">Java 17 · Spring Boot 3 · Kafka · Redis · Hyperledger Besu</dd></div></dl></div>
       </article>
-      <article class="cvP" style="--pc:#ff5d5d;--pf:#fff8f0;--pa:#14183a">
+      <article class="cvP cvJuvis" data-enter="top" style="--pc:#ff5d5d;--pf:#fff8f0;--pa:#14183a">
+        <svg class="cvCurve" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path pathLength="1" d="M150 -20 C 170 110, 175 200, 225 300 C 262 372, 262 440, 238 500 C 200 590, 120 660, 150 800 C 165 880, 190 940, 200 1020"/>
+          <path pathLength="1" d="M450 -20 C 430 110, 425 200, 375 300 C 338 372, 338 440, 362 500 C 400 590, 480 660, 450 800 C 435 880, 410 940, 400 1020"/>
+          <path class="thin" pathLength="1" d="M105 -20 C 125 120, 130 210, 185 310 C 225 385, 225 445, 198 505 C 158 595, 72 670, 105 810 C 120 890, 145 950, 155 1020"/>
+          <path class="thin" pathLength="1" d="M495 -20 C 475 120, 470 210, 415 310 C 375 385, 375 445, 402 505 C 442 595, 528 670, 495 810 C 480 890, 455 950, 445 1020"/>
+        </svg>
         <div class="cvNo" aria-hidden="true">02</div>
         <figure class="cvShot" style="--ar:1.000"><div class="cvGlass"><img src="shots/juvis.webp" alt="JUVIS 로고" loading="lazy" width="1000" height="1000"></div><figcaption>출처: JUVIS(<a href="https://www.juvis.co.kr" target="_blank" rel="noopener">www.juvis.co.kr</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k2.t">JUVIS 다이어트 서비스</h3><p data-k="k2.s">구축부터 앱, 운영까지 · 서비스 책임</p></div>
@@ -865,14 +878,20 @@ onScroll();
 }
  if(reduce){work.style.clipPath='none';}
  else{const go=()=>{if(!raf)raf=requestAnimationFrame(edges);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);edges();}}
-// ================= CAREER: vertical scroll → panels slide sideways; the panel in front pops in =================
-{const sec=document.getElementById('career'),track=sec.querySelector('.cvTrack'),ps=[...track.children];
+// ================= CAREER: vertical scroll → one panel hands over to the next =================
+// Panels are stacked. Each one comes in from the right, or from the top when it says data-enter="top"
+// (프로젝트 한강 → JUVIS drops down from above); the one in front is pushed out the opposite way.
+{const sec=document.getElementById('career'),ps=[...sec.querySelectorAll('.cvP')];
  let raf=0,cur=-1;
+ const place=(p,x,y)=>{p.style.transform=`translate3d(${x.toFixed(3)}%,${y.toFixed(3)}%,0)`;};
  function slide(){raf=0;const r=sec.getBoundingClientRect(),run=r.height-innerHeight,pr=clamp(-r.top/run);
    // hold each panel still for a moment: progress moves in steps with a smooth hand-over between them
-   const x=pr*(ps.length-1),k=Math.floor(x),f=x-k,HOLD=.35,g=clamp((f-HOLD)/(1-HOLD)),e=g<.5?2*g*g:1-(-2*g+2)**2/2,pos=Math.min(ps.length-1,k+e);
-   track.style.transform=`translate3d(${(-pos*100).toFixed(3)}vw,0,0)`;
-   const inView=r.top<innerHeight*0.45&&r.bottom>innerHeight*0.55,idx=inView?Math.round(pos):-1;
+   const x=pr*(ps.length-1),k=Math.min(ps.length-1,Math.floor(x)),f=x-k,HOLD=.35,g=clamp((f-HOLD)/(1-HOLD)),e=g<.5?2*g*g:1-(-2*g+2)**2/2;
+   ps.forEach((p,i)=>{
+     if(i===k){const nx=ps[i+1],top=nx&&nx.dataset.enter==='top';top?place(p,0,e*100):place(p,-e*100,0);p.style.zIndex=1;p.style.visibility='';}
+     else if(i===k+1){const top=p.dataset.enter==='top';top?place(p,0,-(1-e)*100):place(p,(1-e)*100,0);p.style.zIndex=2;p.style.visibility='';}
+     else{p.style.visibility='hidden';p.style.zIndex=0;}});
+   const pos=k+e,inView=r.top<innerHeight*0.45&&r.bottom>innerHeight*0.55,idx=inView?Math.round(pos):-1;
    if(idx!==cur){cur=idx;ps.forEach((p,i)=>p.classList.toggle('on',i===idx));}}
  const go=()=>{if(!raf)raf=requestAnimationFrame(slide);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);slide();}
 // pictures in the career panels lean toward the mouse and grow a little
