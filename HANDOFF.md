@@ -110,8 +110,9 @@ Claude Code에게는 `~/dev/portfolio-draft`에서 "HANDOFF.md 읽고 2차 할 �
 - 영상 전체를 쓰는 방식도 비교했으나(846KB) 얼굴의 붓 터치 질감이 사라지고 고개 드는 그림과 질감 차이가 나서 **손·팔만으로 확정**
 - 손만 쓰는 방식은 팔이 움직일 때 손목 옆 소매가 따로 놀아서 제외
 
-## 배포 (2026-12-10 준비)
-- 주소: https://mooninho.com (Cloudflare Pages, GitHub `vipuoow/uoowdev-portfolio` 연결, 출력 폴더 `site`, 빌드 명령 없음)
-- `main`에 push하면 자동 배포. 사이트로 나가는 건 `site/` 폴더만
+## 배포 (2026-12-11 연결)
+- Cloudflare **Workers**(정적 파일) 프로젝트 `moon-portfolio`, GitHub `vipuoow/uoowdev-portfolio` 연결. 설정은 저장소 맨 위 `wrangler.jsonc` (`site/` 폴더를 그대로 내보냄, 빌드 명령 없음, 배포 명령 `npx wrangler deploy`). 프로젝트 이름을 바꾸면 `wrangler.jsonc`의 name도 같이 바꿀 것
+- 주소: https://moon-portfolio.uoowdev.workers.dev , 도메인 https://mooninho.com (Settings → Domains & Routes → Custom domain으로 연결)
+- `main`에 push하면 자동 배포. 사이트로 나가는 건 `site/` 폴더만 (`_headers` 적용됨)
 - 첫 페이지는 `site/index.html` (예전 `site.html`). 공유 미리보기 `og.jpg`, 탭 아이콘 `favicon.svg`, 캐시 설정 `_headers`
 - 사이트에서 뺀 파일: 초기 실험 페이지·1차 고정본·한강 이미지 → `source/unused/`
