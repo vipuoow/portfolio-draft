@@ -219,7 +219,20 @@
   .cvU:nth-of-type(2){bottom:-.04em;width:72%;background:#ff5fb0;transition:transform .28s cubic-bezier(.7,0,.2,1) .38s}
   .cvIntro.on .cvU{transform:scaleX(1) skewX(-12deg)}
   .cvLead{white-space:pre-line;font-size:clamp(17px,1.5vw,22px);line-height:1.6;opacity:.82;margin:0 0 36px}
-  .cvCos{display:flex;gap:clamp(20px,4vw,64px);margin:0}.cvCos dt{font-size:13px;opacity:.65}.cvCos dd{margin:4px 0 0;font-size:clamp(16px,1.4vw,20px);font-weight:700;color:var(--pa)}
+  .cvCos{display:flex;align-items:stretch;gap:clamp(24px,3.5vw,56px);margin:0}
+  .cvCos>div+div{padding-left:clamp(24px,3.5vw,56px);border-left:3px double color-mix(in srgb,var(--pf) 45%,transparent)}   /* divider between the two companies */
+  .cvCos dt{font-size:clamp(14px,1.1vw,17px);opacity:.7}.cvCos dd{margin:6px 0 0;font-size:clamp(22px,2.1vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--pa)}
+  /* "도장 쾅!": a round stamp slams onto the end of the title after the underlines */
+  .cvStamp{position:absolute;z-index:2;right:-4em;top:-2em;width:6em;height:6em;border-radius:50%;box-sizing:border-box;display:grid;place-content:center;text-align:center;
+    font-size:clamp(11px,1.15vw,18px);font-weight:900;line-height:1;color:#ff4d4d;border:.28em solid #ff4d4d;box-shadow:inset 0 0 0 .22em #14183a,inset 0 0 0 .38em #ff4d4d;
+    opacity:0;transform:scale(2.6) rotate(-28deg)}
+  .cvStamp{letter-spacing:-.02em;--big:2.1em}
+  .cvStamp em{font-style:normal;font-size:var(--big);letter-spacing:-.03em}
+  .cvStamp>span{display:block;font-size:.8em;letter-spacing:.18em;margin-bottom:.15em}
+  .cvIntro.on .cvStamp{animation:cvSlam .42s cubic-bezier(.5,0,.75,0) .75s forwards}
+  @keyframes cvSlam{0%{opacity:0;transform:scale(2.6) rotate(-28deg)}70%{opacity:1;transform:scale(.92) rotate(-14deg)}85%{transform:scale(1.04) rotate(-15deg)}100%{opacity:.92;transform:scale(1) rotate(-14deg)}}
+  .cvIntro.on h2{animation:cvShake .3s linear 1.06s}
+  @keyframes cvShake{20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(1px,-1px)}}
   .cvNo{position:absolute;right:-.06em;bottom:-.2em;font-size:clamp(220px,34vw,520px);font-weight:900;line-height:1;letter-spacing:-.06em;color:transparent;
     -webkit-text-stroke:3px var(--pa);opacity:.55;pointer-events:none;transform:translateY(30%) rotate(-6deg);transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .4s}
   .cvHead,.cvMeta{position:relative}
@@ -238,7 +251,7 @@
   .cvP.on .cvRow:nth-child(4){transition-delay:.34s}.cvP.on .cvRow:nth-child(5){transition-delay:.40s}.cvP.on .cvRow:nth-child(6){transition-delay:.46s}
   .cvP.on .cvNo{transform:none;opacity:.6}
   @media (max-width:800px){.cvP{grid-template-columns:1fr;align-content:center;gap:22px}.cvRow{grid-template-columns:48px 1fr;padding:9px 0}}
-  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvNo,.cvU{transition:none!important}}
+  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvNo,.cvU{transition:none!important}.cvIntro.on .cvStamp{animation:none;opacity:.92;transform:rotate(-14deg)}.cvIntro.on h2{animation:none}}
   /* ===== ABOUT: 17-second story — a pile of information → think → Claude → sort & send out → errors come back → fixed, out again ===== */
   #about{position:relative}
   /* chapter 2 fills exactly one screen (nothing else visible) and the page snaps to it when you scroll close */
@@ -450,9 +463,9 @@
   <div class="cvPin">
     <div class="cvTrack">
       <article class="cvP cvIntro" style="--pc:#14183a;--pf:#fff8f0;--pa:#ffd23f">
-        <h2><span data-k="career.title">경력 11년 2개월</span><i class="cvU"></i><i class="cvU"></i></h2>
+        <h2><span data-k="career.title">경력 11년 2개월</span><i class="cvU"></i><i class="cvU"></i><b class="cvStamp" aria-hidden="true"><span>SINCE</span><em>2015</em></b></h2>
         <p class="cvLead" data-k="career.lead">은행 CBDC부터 통신사, 다이어트 서비스까지.
-두 회사에서 맡았던 프로젝트 8개를 차례로 보여 드립니다.</p>
+두 회사에서 맡았던 프로젝트 8개.</p>
         <dl class="cvCos"><div><dt>2026.08 ~ 현재</dt><dd data-k="c1.co">(주)아톤 · 프리랜서</dd></div><div><dt>2015.11 ~ 2026.07</dt><dd data-k="c2.co">(주)오픈잇 · IT플랫폼사업팀 과장</dd></div></dl>
       </article>
       <article class="cvP" style="--pc:#ffd23f;--pf:#14183a;--pa:#e63946">
