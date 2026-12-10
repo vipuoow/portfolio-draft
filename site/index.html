@@ -270,12 +270,13 @@
   .cvSk{background:linear-gradient(125deg,#ea002c 0%,#ea002c 52%,#f15a22 78%,#f47725 100%)}
   .cvSk .cvRow dt{color:#ffd2b0}
   /* a red/orange butterfly flies in on a curve and settles on "CAP", then keeps slowly opening and closing its wings */
-  .cvCap{position:relative;display:inline-block}
-  .cvFly{position:absolute;left:50%;bottom:76%;width:1em;margin-left:-.5em;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(60,0,10,.35))}
+  /* the X of 5GX is replaced by the butterfly: the letter stays (for reading and spacing) but is see-through */
+  .cvX{position:relative;display:inline-block;color:transparent}
+  .cvFly{position:absolute;left:50%;top:50%;width:1.12em;margin:-.52em 0 0 -.56em;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(60,0,10,.35))}
   .cvFly svg{display:block;width:100%;overflow:visible}
-  .cvFly path{stroke:#fff;stroke-width:2.5;stroke-linejoin:round}
+  .cvFly path{stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
   .cvFly .wl,.cvFly .wr{transform-box:fill-box}
-  .cvFly .wl{transform-origin:100% 55%}.cvFly .wr{transform-origin:0 55%}
+  .cvFly .wl{transform-origin:100% 50%}.cvFly .wr{transform-origin:0 50%}
   .cvSk.on .cvFly{animation:cvFlyIn 2.3s cubic-bezier(.35,.1,.25,1) .5s forwards}
   .cvSk.on .cvFly .wl,.cvSk.on .cvFly .wr{animation:cvFlap .17s ease-in-out .5s 14,cvRest 3.4s ease-in-out 2.9s infinite}
   @keyframes cvFlyIn{0%{opacity:0;transform:translate(-14em,6em) rotate(-25deg) scale(.6)}8%{opacity:1}
@@ -547,10 +548,9 @@
       <article class="cvP cvSk" style="--pc:#ea002c;--pf:#ffffff;--pa:#ffb27a">
         <div class="cvNo" aria-hidden="true">03</div>
         <figure class="cvShot" style="--ar:2.500"><div class="cvGlass"><img src="shots/skt-aws.webp" alt="SK텔레콤과 AWS 로고" loading="lazy" width="1000" height="400"></div><figcaption>출처: SK텔레콤(<a href="https://news.sktelecom.com" target="_blank" rel="noopener">news.sktelecom.com</a>)</figcaption></figure>
-        <div class="cvSide"><div class="cvHead"><h3 data-k="k5.t">SKT AWS 5GX <span class="cvCap">CAP<i class="cvFly" aria-hidden="true"><svg viewBox="0 0 100 80">
-            <g class="wl"><path d="M50 42 C 40 18, 16 4, 5 13 C -3 22, 10 44, 31 48 C 18 55, 15 70, 27 74 C 37 77, 46 61, 50 46 Z" fill="#ea002c"/></g>
-            <g class="wr"><path d="M50 42 C 60 18, 84 4, 95 13 C 103 22, 90 44, 69 48 C 82 55, 85 70, 73 74 C 63 77, 54 61, 50 46 Z" fill="#f47725"/></g>
-            <rect x="48" y="34" width="4" height="22" rx="2" fill="#fff"/></svg></i></span></h3><p data-k="k5.s">API · 웹 어드민</p></div>
+        <div class="cvSide"><div class="cvHead"><h3 data-k="k5.t">SKT AWS 5G<span class="cvX">X<i class="cvFly" aria-hidden="true"><svg viewBox="0 0 100 90">
+            <g class="wl"><path d="M48 44 C 30 40, 13 25, 17 5 C 34 3, 46 21, 48 44 Z" fill="#f47725"/><path d="M48 46 C 30 48, 9 58, 4 81 C 27 85, 45 67, 48 46 Z" fill="#ea002c"/></g>
+            <g class="wr"><path d="M52 44 C 58 25, 75 9, 97 3 C 93 26, 75 42, 52 44 Z" fill="#f47725"/><path d="M52 46 C 67 50, 85 62, 88 85 C 69 87, 55 68, 52 46 Z" fill="#ea002c"/></g></svg></i></span> CAP</h3><p data-k="k5.s">API · 웹 어드민</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k5.when">2020.09 ~ 2021.03</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k5.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k5.cl">SKT</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k5.duty">MSA 개발·운영 (API·웹 어드민)</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k5.res">MSA 구조 적용으로 장애 대응 시간 단축</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k5.tech">Java · Vue.js · SQL · MSA</dd></div></dl></div>
       </article>
       <article class="cvP" style="--pc:#ff9f1c;--pf:#2a1600;--pa:#fff8f0">
