@@ -4,21 +4,21 @@
 
 ```bash
 gh repo clone vipuoow/uoowdev-portfolio ~/dev/portfolio-draft   # 저장소 이름 uoowdev-portfolio (2026-12-10 변경), 폴더 이름은 그대로
-open ~/dev/portfolio-draft/site/site.html        # 크롬/사파리로 열기
+open ~/dev/portfolio-draft/site/index.html        # 크롬/사파리로 열기
 ```
 
 Claude Code에게는 `~/dev/portfolio-draft`에서 "HANDOFF.md 읽고 2차 할 일 이어서 하자"라고 말하면 된다.
 
 ### 집 PC에서 고친 글 옮기기
 시안에서 고친 글은 **그 브라우저의 localStorage에만** 저장된다.
-1. 집 PC: `site.html` 오른쪽 아래 **내용 내보내기 → 복사** → 노션이나 메모에 붙여 두기
-2. 맥: `site.html` → **내용 가져오기** → 붙여 넣기 → **적용**
+1. 집 PC: `index.html` 오른쪽 아래 **내용 내보내기 → 복사** → 노션이나 메모에 붙여 두기
+2. 맥: `index.html` → **내용 가져오기** → 붙여 넣기 → **적용**
 
 ## 폴더
 
 | 경로 | 내용 |
 |---|---|
-| `site/site.html` | **현재 시안** (편집 가능, 내보내기/가져오기) |
+| `site/index.html` | **현재 시안** (편집 가능, 내보내기/가져오기) |
 | `site/ro.png`, `ro2.png`, `ro3.png` | 소개 구역 캐릭터(로블록스 느낌): 기본 / 고민(턱 괴기, `?`) / 엄지척(`!`). 원본은 `source/ro*.png` |
 | `site/ai/` | Claude(`claude.svg`)·ChatGPT(`gpt.png`)·Gemini(`gemini.png`) 심볼. 지금은 Claude·ChatGPT만 씀 |
 | `site/hangang.jpg` | 프로젝트 한강 이미지(출처: 한국은행 블로그). 소개에서 뺐고, 나중에 포트폴리오로 옮길 때 씀. 뺀 마크업은 `source/hangang-card.html` |
@@ -26,7 +26,7 @@ Claude Code에게는 `~/dev/portfolio-draft`에서 "HANDOFF.md 읽고 2차 할 �
 | `site/prototype-interactions.html` | 초기 인터랙션 실험 (커서 따라 고개·눈동자, 말풍선). 지금 시안에서는 뺀 기능 |
 | `site/*.png` | 시안이 쓰는 레이어: `base`(새 메인), `head_*`(고개), `iris_L/R`(눈동자). `hands_t1~t4`는 이전 방식이라 지금은 안 씀 |
 | `site/typing_arm.mp4` | **타이핑 영상**(694KB, 1944×616): 손·팔·소매만. 정지 그림 위 (376,530) 1296×411에 겹침 |
-| `site/typing_arm_mask.png` | 영상을 정지 그림에 섞는 움직임 마스크. `site.html` 안에는 data URI로 들어 있음(file://에서 CSS mask URL이 막히기 때문) |
+| `site/typing_arm_mask.png` | 영상을 정지 그림에 섞는 움직임 마스크. `index.html` 안에는 data URI로 들어 있음(file://에서 CSS mask URL이 막히기 때문) |
 | `source/` | 원본 그림. `main.png`=현재 메인(맥 스타일 노트북, 달 로고, 도트 없음), `main_old.png`=초기 메인, `head_front/left_up/up`=고개 자세, `head_front_noiris`=눈동자 지운 정면(Claude 제작), `t1~t4`=GPT 타이핑 프레임 |
 | `tools/` | 레이어 만들 때 쓴 Node 스크립트(pngjs). 경로가 작업 당시 폴더(`port/…`)로 하드코딩돼 있으니 쓸 때 경로 수정 필요. `npm i` 후 사용 |
 
@@ -83,7 +83,7 @@ Claude Code에게는 `~/dev/portfolio-draft`에서 "HANDOFF.md 읽고 2차 할 �
 ## 2026-12-10 검토 보고서(portfolio-feedback.md) 반영
 
 - '요즘' 글에서 Gemini 뺌 → "Claude · ChatGPT와 함께"
-- **편집 도구는 주소 끝에 `#edit`를 붙였을 때만** 나옴 (예: `site.html#edit`). 그냥 열면 방문자 화면(편집 버튼·안내·글 고치기 없음)
+- **편집 도구는 주소 끝에 `#edit`를 붙였을 때만** 나옴 (예: `index.html#edit`). 그냥 열면 방문자 화면(편집 버튼·안내·글 고치기 없음)
 - 링크 연결: 이메일(mailto), GitHub, 같이가계부(https://ledger.915.co.kr), 새날기획(https://snad.co.kr). 비공개 2개는 '연락하기'로 이동
 - 첫 화면: 왼쪽 아래에 '프로젝트 보기'·'연락하기' 바로 가기 (상단 메뉴 아님). 휴대폰 세로 화면은 그림을 아래쪽 56%에만 두어 문장과 얼굴이 겹치지 않음
 - 문장: 읽을 수 있는 구간을 늘리고 흐림을 절반으로. 깨달음 효과: 화면 번쩍임·동그라미 파동 뺌, 느낌표 비는 절반, 4초 안에 다시 넘으면 안 터짐
@@ -109,3 +109,9 @@ Claude Code에게는 `~/dev/portfolio-draft`에서 "HANDOFF.md 읽고 2차 할 �
 4. 손·팔 영역만 잘라 인코딩: `crop=4468:1416:1292:1824,scale=1944:616` H.264 `-crf 23 -preset veryslow`, 소리 없음
 - 영상 전체를 쓰는 방식도 비교했으나(846KB) 얼굴의 붓 터치 질감이 사라지고 고개 드는 그림과 질감 차이가 나서 **손·팔만으로 확정**
 - 손만 쓰는 방식은 팔이 움직일 때 손목 옆 소매가 따로 놀아서 제외
+
+## 배포 (2026-12-10 준비)
+- 주소: https://mooninho.com (Cloudflare Pages, GitHub `vipuoow/uoowdev-portfolio` 연결, 출력 폴더 `site`, 빌드 명령 없음)
+- `main`에 push하면 자동 배포. 사이트로 나가는 건 `site/` 폴더만
+- 첫 페이지는 `site/index.html` (예전 `site.html`). 공유 미리보기 `og.jpg`, 탭 아이콘 `favicon.svg`, 캐시 설정 `_headers`
+- 사이트에서 뺀 파일: 초기 실험 페이지·1차 고정본·한강 이미지 → `source/unused/`
