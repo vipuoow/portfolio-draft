@@ -1064,7 +1064,8 @@ onScroll();
  if(!reduce){
   const fill=document.createElement('p');fill.className='big bigFill';fill.setAttribute('aria-hidden','true');src.after(fill);
   let cs=[],punned=false,timers=[],flyEl=null;
-  function build(){fill.textContent='';const txt=src.innerText.trim();let whyDone=false;
+  function build(){fill.textContent='';const txt=src.textContent.trim();   // textContent keeps the line breaks even while the original is visually hidden
+   let whyDone=false;
     const firstWord=txt.indexOf('왜')>=0&&txt.indexOf('왜')<txt.search(/\s/)?txt.search(/\s/):-1;   // '"왜"부터' and the space after it fold away
     [...txt].forEach((ch,i)=>{if(ch==='\n'){fill.append(document.createElement('br'));return;}
       const sp=document.createElement('span');sp.textContent=ch;
