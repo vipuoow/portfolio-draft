@@ -234,12 +234,23 @@
   .cvRow dt{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--pa);padding-top:3px}
   .cvRow dd{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.55;word-break:keep-all;font-weight:500}
   /* a panel with a picture: picture on the left, title + facts on the right */
-  .cvShot{margin:0;align-self:center;justify-self:start;width:min(100%,620px);perspective:900px}
-  .cvShot img{display:block;width:100%;height:auto;max-height:44svh;object-fit:cover;border-radius:14px;border:4px solid var(--pf);box-shadow:0 24px 40px -18px rgba(20,24,58,.55);
+  .cvShot{margin:0;align-self:center;justify-self:end;width:min(100%,620px);perspective:900px}
+  .cvP:has(.cvShot){gap:calc(.85*clamp(24px,5vw,90px))}   /* picture and facts sit 15% closer */
+  /* glass frame: frosted rim, bright edge, and a sheen that sweeps across once and follows the mouse */
+  .cvGlass{position:relative;padding:10px;border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.15));
+    border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 44px -18px rgba(20,24,58,.5),0 0 0 1px rgba(20,24,58,.06);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden;
     opacity:0;transform:translateY(30px) rotate(-5deg) scale(.9);transition:opacity .35s .15s,transform .6s cubic-bezier(.2,1.5,.4,1) .15s,box-shadow .3s}
-  .cvP.on .cvShot img{opacity:1;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) scale(var(--sc,1))}
-  .cvP.on .cvShot.tilt img{transition:transform .12s ease-out,box-shadow .3s;box-shadow:0 34px 50px -20px rgba(20,24,58,.6)}
-  .cvShot figcaption{font-size:11px;opacity:.7;margin-top:12px;text-align:right}.cvShot figcaption a{color:inherit}
+  .cvGlass img{display:block;width:100%;height:auto;max-height:44svh;object-fit:cover;border-radius:12px}
+  .cvGlass:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.42) 46%,rgba(255,255,255,.08) 54%,transparent 62%) no-repeat;background-size:250% 100%;
+    background-position:var(--mx,120%) 0;transition:background-position .9s ease .5s}
+  .cvGlass:before{content:"";position:absolute;inset:10px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 14px 24px -14px rgba(255,255,255,.7);pointer-events:none;z-index:1}
+  .cvP.on .cvGlass{opacity:1;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) scale(var(--sc,1))}
+  .cvP.on .cvGlass:after{background-position:var(--mx,-30%) 0}
+  .cvP.on .cvShot.tilt .cvGlass{transition:transform .12s ease-out,box-shadow .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 36px 56px -20px rgba(20,24,58,.55)}
+  .cvShot.tilt .cvGlass:after{transition:background-position .12s linear}
+  .cvShot figcaption{font-size:11px;opacity:.7;margin-top:12px;text-align:right}.cvShot figcaption a{color:inherit;text-decoration:none}
   .cvSide{align-self:center}.cvSide .cvHead{margin-bottom:clamp(18px,3svh,30px)}
   .cvSide .cvHead h3{font-size:clamp(36px,4.4vw,72px)}
   /* pop-in when a panel arrives (class .on is set by the script) */
@@ -482,7 +493,7 @@
       </article>
       <article class="cvP" style="--pc:#ffd23f;--pf:#14183a;--pa:#e63946">
         <div class="cvNo" aria-hidden="true">01</div>
-        <figure class="cvShot"><img src="shots/hangang.webp" alt="한국은행 디지털화폐 테스트 프로젝트 한강 소개 이미지" loading="lazy" width="960" height="540"><figcaption>이미지 출처: 한국은행 · <a href="https://www.bok.or.kr" target="_blank" rel="noopener">www.bok.or.kr</a></figcaption></figure>
+        <figure class="cvShot"><div class="cvGlass"><img src="shots/hangang.webp" alt="한국은행 디지털화폐 테스트 프로젝트 한강 소개 이미지" loading="lazy" width="960" height="540"></div><figcaption>출처: 한국은행(<a href="https://www.bok.or.kr" target="_blank" rel="noopener">www.bok.or.kr</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k1.t">프로젝트 한강</h3><p data-k="k1.s">국민은행 CBDC 디지털 예금토큰·바우처 플랫폼</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k1.when">2026.08 ~ 현재</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k1.co">(주)아톤 · 프리랜서</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k1.cl">국민은행 DT추진부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k1.duty">CBDC 통화관리, 예금토큰 발행관리, 플랫폼 백엔드·관리자 화면 관리, 소스 관리, 송금·결제 테스트</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k1.res">전기차 충전 보조금 바우처, 한국전력 시설부담금 납부 등 실거래 사업 연계</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k1.tech">Java 17 · Spring Boot 3 · Kafka · Redis · Hyperledger Besu</dd></div></dl></div>
       </article>
@@ -875,8 +886,8 @@ onScroll();
 document.querySelectorAll('.cvShot').forEach(f=>{const img=f.querySelector('img');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
   img.addEventListener('mousemove',e=>{const r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    f.classList.add('tilt');f.style.setProperty('--rx',(x*14).toFixed(2)+'deg');f.style.setProperty('--ry',(-y*12).toFixed(2)+'deg');f.style.setProperty('--sc','1.1');});
-  img.addEventListener('mouseleave',()=>{f.classList.remove('tilt');['--rx','--ry','--sc'].forEach(v=>f.style.removeProperty(v));});});
+    f.classList.add('tilt');f.style.setProperty('--rx',(x*14).toFixed(2)+'deg');f.style.setProperty('--ry',(-y*12).toFixed(2)+'deg');f.style.setProperty('--sc','1.1');f.style.setProperty('--mx',(110-(x+.5)*140).toFixed(1)+'%');});
+  img.addEventListener('mouseleave',()=>{f.classList.remove('tilt');['--rx','--ry','--sc','--mx'].forEach(v=>f.style.removeProperty(v));});});
 // ================= ABOUT: 31-second story (plays when it comes into view; leaving the chapter and coming back plays it again from the start) =================
 {const about=document.getElementById('about'),wrap=about.querySelector('.aiWrap'),stage=document.getElementById('aiStage');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
