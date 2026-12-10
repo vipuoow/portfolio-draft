@@ -234,7 +234,7 @@
   .cvRow dt{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--pa);padding-top:3px}
   .cvRow dd{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.55;word-break:keep-all;font-weight:500}
   /* a panel with a picture: picture on the left, title + facts on the right */
-  .cvShot{margin:0;align-self:center;justify-self:end;width:min(100%,620px);perspective:900px}
+  .cvShot{margin:0 max(0px,calc(.85*(100% - 620px))) 0 0;align-self:center;justify-self:end;width:min(100%,620px);perspective:900px}   /* 15% closer than sitting at the column's left edge */
   .cvP:has(.cvShot){gap:calc(.85*clamp(24px,5vw,90px))}   /* picture and facts sit 15% closer */
   /* glass frame: frosted rim, bright edge, and a sheen that sweeps across once and follows the mouse */
   .cvGlass{position:relative;padding:10px;border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,.15));
