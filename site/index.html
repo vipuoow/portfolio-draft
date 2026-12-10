@@ -269,6 +269,21 @@
   /* SKT: SK red sweeping into SK orange, like the butterfly logo */
   .cvSk{background:linear-gradient(125deg,#ea002c 0%,#ea002c 52%,#f15a22 78%,#f47725 100%)}
   .cvSk .cvRow dt{color:#ffd2b0}
+  /* a red/orange butterfly flies in on a curve and settles on "CAP", then keeps slowly opening and closing its wings */
+  .cvCap{position:relative;display:inline-block}
+  .cvFly{position:absolute;left:50%;bottom:76%;width:1em;margin-left:-.5em;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(60,0,10,.35))}
+  .cvFly svg{display:block;width:100%;overflow:visible}
+  .cvFly path{stroke:#fff;stroke-width:2.5;stroke-linejoin:round}
+  .cvFly .wl,.cvFly .wr{transform-box:fill-box}
+  .cvFly .wl{transform-origin:100% 55%}.cvFly .wr{transform-origin:0 55%}
+  .cvSk.on .cvFly{animation:cvFlyIn 2.3s cubic-bezier(.35,.1,.25,1) .5s forwards}
+  .cvSk.on .cvFly .wl,.cvSk.on .cvFly .wr{animation:cvFlap .17s ease-in-out .5s 14,cvRest 3.4s ease-in-out 2.9s infinite}
+  @keyframes cvFlyIn{0%{opacity:0;transform:translate(-14em,6em) rotate(-25deg) scale(.6)}8%{opacity:1}
+    35%{transform:translate(-9em,-1.6em) rotate(12deg) scale(.8)}62%{transform:translate(-3.5em,-2.4em) rotate(-10deg) scale(.95)}
+    85%{transform:translate(.25em,-.45em) rotate(8deg) scale(1)}100%{opacity:1;transform:translate(0,0) rotate(-4deg) scale(1)}}
+  @keyframes cvFlap{50%{transform:scaleX(.18)}}
+  @keyframes cvRest{0%,70%,100%{transform:scaleX(1)}80%{transform:scaleX(.35)}90%{transform:scaleX(.9)}}
+  @media (prefers-reduced-motion:reduce){.cvSk.on .cvFly{animation:none;opacity:1;transform:rotate(-4deg)}.cvSk.on .cvFly .wl,.cvSk.on .cvFly .wr{animation:none}}
   /* pop-in when a panel arrives (class .on is set by the script) */
   .cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1)}
   .cvP h3{transform:translateY(40px) scale(.92);transform-origin:0 100%}
@@ -532,7 +547,10 @@
       <article class="cvP cvSk" style="--pc:#ea002c;--pf:#ffffff;--pa:#ffb27a">
         <div class="cvNo" aria-hidden="true">03</div>
         <figure class="cvShot" style="--ar:2.500"><div class="cvGlass"><img src="shots/skt-aws.webp" alt="SK텔레콤과 AWS 로고" loading="lazy" width="1000" height="400"></div><figcaption>출처: SK텔레콤(<a href="https://news.sktelecom.com" target="_blank" rel="noopener">news.sktelecom.com</a>)</figcaption></figure>
-        <div class="cvSide"><div class="cvHead"><h3 data-k="k5.t">SKT AWS 5GX CAP</h3><p data-k="k5.s">API · 웹 어드민</p></div>
+        <div class="cvSide"><div class="cvHead"><h3 data-k="k5.t">SKT AWS 5GX <span class="cvCap">CAP<i class="cvFly" aria-hidden="true"><svg viewBox="0 0 100 80">
+            <g class="wl"><path d="M50 42 C 40 18, 16 4, 5 13 C -3 22, 10 44, 31 48 C 18 55, 15 70, 27 74 C 37 77, 46 61, 50 46 Z" fill="#ea002c"/></g>
+            <g class="wr"><path d="M50 42 C 60 18, 84 4, 95 13 C 103 22, 90 44, 69 48 C 82 55, 85 70, 73 74 C 63 77, 54 61, 50 46 Z" fill="#f47725"/></g>
+            <rect x="48" y="34" width="4" height="22" rx="2" fill="#fff"/></svg></i></span></h3><p data-k="k5.s">API · 웹 어드민</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k5.when">2020.09 ~ 2021.03</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k5.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k5.cl">SKT</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k5.duty">MSA 개발·운영 (API·웹 어드민)</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k5.res">MSA 구조 적용으로 장애 대응 시간 단축</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k5.tech">Java · Vue.js · SQL · MSA</dd></div></dl></div>
       </article>
       <article class="cvP" style="--pc:#ff9f1c;--pf:#2a1600;--pa:#fff8f0">
