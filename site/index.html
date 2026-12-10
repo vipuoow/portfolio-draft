@@ -406,7 +406,8 @@
     <div data-k="ai.c1">*수많은 정보* 속에서</div>
     <div data-k="ai.c2">먼저 *업무*를 *이해*하고</div>
     <div data-k="ai.c3">*해결 방향*을 잡습니다.</div>
-    <div data-k="ai.c4">문제가 생기면 바로 *대응*하고</div>
+    <div data-k="ai.c4">이슈가 발생하면 *대응*하고</div>
+    <div data-k="ai.c4b">*해결 방안*을 만들어 냅니다.</div>
     <div data-k="ai.c5">더 나은 흐름을 찾아 *적용*합니다.</div>
     <div data-k="ai.end">방향은 *제가* 잡고,
 실행은 *AI와 함께* 합니다.</div>
@@ -779,7 +780,7 @@ onScroll();
  const tallies=[...stage.querySelectorAll('.tally')],lanes=[...stage.querySelectorAll('.lane')],gate=stage.querySelector('.gate'),gateI=gate.querySelector('i'),puff=stage.querySelector('.puff');
  const cl=stage.querySelector('.claude'),clBody=cl.querySelector('.bd'),eyes=cl.querySelector('.eyes'),bal=stage.querySelector('.bal'),flowEls=[...bal.querySelectorAll('[data-s]')],bal2=stage.querySelector('.bal2'),flow2Els=[...bal2.querySelectorAll('[data-s]')],gfill=bal2.querySelector('.gf'),gx=bal2.querySelector('.gx'),piles=[...stage.querySelectorAll('.pile')],glow=stage.querySelector('.glow'),sparks=[...stage.querySelectorAll('.spark')];
  const me=stage.querySelector('.ai-me'),fig=me.querySelector('.fig'),mark=me.querySelector('.mark');
- const END=31000,CAPS=['ai.c1','ai.c2','ai.c3','ai.c4','ai.c5'],CAPT=[0,3000,6000,13800,24500];
+ const END=31000,CAPS=['ai.c1','ai.c2','ai.c3','ai.c4','ai.c4b','ai.c5'],CAPT=[0,3000,6000,13800,17000,24500];
  const cl01=v=>Math.max(0,Math.min(1,v)),sm=u=>{u=cl01(u);return u*u*(3-2*u);},seg=(t,a,d)=>cl01((t-a)/d);
  const kf=(t,f)=>{if(t<=f[0][0])return f[0][1];for(let i=1;i<f.length;i++)if(t<=f[i][0]){const a=f[i-1],b=f[i];return a[1]+(b[1]-a[1])*sm((t-a[0])/(b[0]-a[0]));}return f[f.length-1][1];};
  const hop=(t,a,d,h)=>t>=a&&t<a+d?Math.sin(Math.PI*(t-a)/d)*h:0;
@@ -821,8 +822,8 @@ onScroll();
    const off=0;wrap.style.aspectRatio=off?'auto':'';wrap.style.height=off?(w*.8+off)+'px':'';
    stage.style.transform=`translateY(${off}px) scale(${w/VW})`;}
  let capIdx=-1;
- function caption(t){let i=0;CAPT.forEach((a,k)=>{if(t>=a)i=k;});if(t>=END)i=5;if(i===capIdx)return;capIdx=i;
-   const text=i===5?src('ai.end'):src(CAPS[i]);capEl.classList.add('out');setTimeout(()=>{capEl.replaceChildren(...text.split('*').map((p,k)=>{if(!(k%2))return document.createTextNode(p);const s=document.createElement('strong');s.textContent=p;return s;}));capEl.classList.remove('out');},reduce?0:180);}
+ function caption(t){let i=0;CAPT.forEach((a,k)=>{if(t>=a)i=k;});if(t>=END)i=CAPS.length;if(i===capIdx)return;capIdx=i;
+   const text=i===CAPS.length?src('ai.end'):src(CAPS[i]);capEl.classList.add('out');setTimeout(()=>{capEl.replaceChildren(...text.split('*').map((p,k)=>{if(!(k%2))return document.createTextNode(p);const s=document.createElement('strong');s.textContent=p;return s;}));capEl.classList.remove('out');},reduce?0:180);}
  const V1=.72,V2=.5; // flow speed (px per ms): first wave, then the rejoining ones
  const run=(tau,v)=>tau<=0?0:tau<400?v*tau*tau/800:v*(tau-200);
  function draw(t){caption(t);
