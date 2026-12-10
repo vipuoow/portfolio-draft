@@ -113,6 +113,30 @@
   .card ul{margin:0 0 18px;padding-left:0;list-style:none;color:#4a3f38;font-size:15px}
   .card .tech{font-size:13px;color:var(--sub)}
   .card .link{font-size:14px;color:var(--navy);margin-top:10px}
+  /* service screenshots: a cover on each card, click opens the gallery (#shotBox) */
+  .shot{display:block;width:calc(100% + 60px);margin:-30px -30px 24px;padding:0;border:0;border-bottom:1px solid var(--line);
+    border-radius:18px 18px 0 0;overflow:hidden;cursor:zoom-in;position:relative;height:260px;background:#e9e2dc}
+  .shot img{display:block;position:absolute;box-shadow:0 10px 30px rgba(20,24,34,.22);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .shot:hover img,.shot:focus-visible img{transform:translateY(-6px)}
+  .shot .more{position:absolute;right:14px;bottom:12px;font-size:13px;font-weight:600;color:#fff;background:rgba(31,37,50,.78);border-radius:999px;padding:5px 12px}
+  .shot.phones{background:linear-gradient(160deg,#efeaff,#f7f3ee)}
+  .shot.phones img{width:24%;border-radius:14px;top:34px}
+  .shot.phones img:nth-child(1){left:9%}.shot.phones img:nth-child(2){left:38%;top:22px}.shot.phones img:nth-child(3){left:67%}
+  .shot.desk{background:linear-gradient(160deg,#f3eee9,#e4dcd4)}
+  .shot.desk img.d{width:82%;left:6%;top:30px;border-radius:8px}
+  .shot.desk img.m{width:19%;right:5%;top:70px;border-radius:12px}
+  .shot.desk.solo img.d{width:88%;left:6%}
+  #shotBox{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:#f1e6de}
+  #shotBox::backdrop{background:rgba(12,14,18,.88)}
+  #shotBox figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 80px 28px;box-sizing:border-box}
+  #shotBox img{max-width:100%;max-height:calc(100vh - 140px);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  #shotBox figcaption{font-size:15px;text-align:center}
+  #shotBox figcaption b{margin-right:10px;color:#d9a441}
+  #shotBox button{position:absolute;font:inherit;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:999px;cursor:pointer}
+  #shotBox .x{top:16px;right:18px;width:42px;height:42px;font-size:22px}
+  #shotBox .prev,#shotBox .next{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:26px}
+  #shotBox .prev{left:16px}#shotBox .next{right:16px}
+  @media (max-width:860px){.shot{height:200px}#shotBox figure{padding:56px 12px 24px}#shotBox .prev,#shotBox .next{top:auto;bottom:14px;transform:none}}
   .timeline{border-left:2px solid var(--line);padding-left:28px}
   .job{position:relative;margin-bottom:56px}
   .job:before{content:"";position:absolute;left:-35px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
@@ -409,6 +433,7 @@
 <span style="font-weight:400;color:var(--sub);font-size:.6em">2026.10 ~ · 두 달 동안 4개, 그중 2개 운영 중</span></h2>
   <div class="cards">
     <article class="card">
+      <button class="shot phones" type="button" data-set="ledger" aria-label="같이가계부 화면 크게 보기"><img src="shots/ledger/01-home.webp" alt="" loading="lazy"><img src="shots/ledger/03-pet.webp" alt="" loading="lazy"><img src="shots/ledger/05-tx-detail.webp" alt="" loading="lazy"><span class="more">화면 6장 보기</span></button>
       <div class="top"><h3 data-k="w1.name">같이가계부</h3><span class="badge" data-k="w1.status">운영 중</span></div>
       <p class="one" data-k="w1.one">카드 결제 문자를 자동으로 모아 AI가 분류하는 부부·커플 가계부</p>
       <ul data-k="w1.points"><li>결제 문자 자동 수집 → 카드사별 분석 → AI 카테고리 분류, 고친 결과를 다시 학습</li><li>집 NAS에서 Docker + Cloudflare Tunnel로 직접 운영, 버전 태그 하나로 자동 배포·매일 백업</li><li>테스트 약 190개, 커밋마다 비밀값 유출 검사</li></ul>
@@ -416,6 +441,7 @@
       <div class="link"><a data-k="w1.link" href="https://ledger.915.co.kr" target="_blank" rel="noopener">ledger.915.co.kr</a></div>
     </article>
     <article class="card">
+      <button class="shot desk" type="button" data-set="snad" aria-label="새날기획 홈페이지 화면 크게 보기"><img class="d" src="shots/snad/01-home-desktop.webp" alt="" loading="lazy"><img class="m" src="shots/snad/08-home-mobile.webp" alt="" loading="lazy"><span class="more">화면 8장 보기</span></button>
       <div class="top"><h3 data-k="w2.name">새날기획 홈페이지</h3><span class="badge" data-k="w2.status">운영 중</span></div>
       <p class="one" data-k="w2.one">편집·인쇄 디자인 회사 홈페이지와 문의·첨부 접수 (지인 회사 무상 지원)</p>
       <ul data-k="w2.points"><li>정적 사이트 + 서버리스 문의 접수 (스팸 방지, 메일 발송)</li><li>첨부 최대 100MB 저장, 30일 뒤 자동 삭제, 서명 링크로만 내려받기</li><li>접근성 자동 검사, 시안 대비 화면 비교 시험</li></ul>
@@ -423,6 +449,7 @@
       <div class="link"><a data-k="w2.link" href="https://snad.co.kr" target="_blank" rel="noopener">snad.co.kr</a></div>
     </article>
     <article class="card">
+      <button class="shot desk solo" type="button" data-set="admin" aria-label="새날 업무관리 어드민 화면 크게 보기"><img class="d" src="shots/admin/02-jobs.webp" alt="" loading="lazy"><span class="more">화면 4장 보기</span></button>
       <div class="top"><h3 data-k="w3.name">새날 업무관리 어드민</h3><span class="badge wip" data-k="w3.status">실사용 준비</span></div>
       <p class="one" data-k="w3.one">접수부터 납품까지 품목별 진행 관리, 메일 자동 분류·답장, 견적서 PDF</p>
       <ul data-k="w3.points"><li>대표 메일함을 10분마다 읽어 자동 분류, 원본 메일에 실제 답장 발송</li><li>견적서 PDF 자동 생성, 단가표·전화번호부 가져오기</li><li>현업 피드백을 반영한 결정 88건 이상을 문서로 기록</li></ul>
@@ -438,6 +465,12 @@
     </article>
   </div>
 </section>
+
+<dialog id="shotBox" aria-label="서비스 화면">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="prev" type="button" aria-label="이전 화면">‹</button><button class="next" type="button" aria-label="다음 화면">›</button>
+  <button class="x" type="button" aria-label="닫기">✕</button>
+</dialog>
 
 <!-- ================= SKILLS ================= -->
 <section class="block edge" id="skills">
@@ -930,6 +963,27 @@ onScroll();
    while(lanes.length>5){lanes.pop().remove();piles.pop().remove();tallies.pop().remove();LY.pop();}born.length=0;C.length=5;t=0;capIdx=-1;draw(0);play();});
  // text edited in edit mode → caption follows
  document.querySelectorAll('#aiSrc [data-k]').forEach(e=>e.addEventListener('input',()=>{capIdx=-1;draw(Math.min(t,END+400));}));}
+
+// ================= WORK: service screenshots gallery =================
+(()=>{
+  const SHOTS={
+    ledger:['같이가계부',[['00-landing','첫 화면'],['01-home','이번 달 한도와 거래 목록'],['02-budget','분류별 예산'],['03-pet','함께 키우는 캐릭터'],['04-categories','카테고리와 가맹점 규칙'],['05-tx-detail','거래 상세']]],
+    snad:['새날기획 홈페이지',[['01-home-desktop','홈'],['02-work-desktop','작업'],['03-about-desktop','소개'],['04-process-desktop','진행 과정'],['05-partners-desktop','거래처'],['06-contact-desktop','문의 · 첨부 접수'],['07-work-banner-desktop','작업 배너'],['08-home-mobile','휴대폰 홈']]],
+    admin:['새날 업무관리 어드민',[['01-admin','관리 화면'],['02-jobs','업무 현황'],['03-job-detail','업무 상세 · 품목별 진행'],['04-calendar','납품 캘린더']]],
+  };
+  const box=document.getElementById('shotBox'),img=box.querySelector('img'),cap=box.querySelector('figcaption');
+  let set,idx,opener;
+  function show(){const [name,list]=SHOTS[set],[f,t]=list[idx];img.src=`shots/${set}/${f}.webp`;img.alt=`${name} · ${t}`;
+    cap.innerHTML='';const b=document.createElement('b');b.textContent=`${idx+1} / ${list.length}`;cap.append(b,`${name} · ${t}`);}
+  function step(d){const n=SHOTS[set][1].length;idx=(idx+d+n)%n;show();}
+  document.querySelectorAll('.shot').forEach(btn=>btn.addEventListener('click',()=>{opener=btn;set=btn.dataset.set;idx=0;show();box.showModal();}));
+  box.querySelector('.prev').onclick=()=>step(-1);box.querySelector('.next').onclick=()=>step(1);box.querySelector('.x').onclick=()=>box.close();
+  box.addEventListener('click',e=>{if(e.target===box||e.target.tagName==='FIGURE')box.close();});
+  box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+  box.addEventListener('close',()=>opener&&opener.focus());
+  let tx=null;box.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  box.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null;});
+})();
 </script>
 </body>
 </html>
