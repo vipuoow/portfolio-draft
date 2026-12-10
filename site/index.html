@@ -121,8 +121,23 @@
   section.block{padding:120px clamp(24px,6vw,96px);max-width:1280px;margin:0 auto}
   .label{font-size:14px;letter-spacing:.1em;color:var(--accent);font-weight:600;margin-bottom:14px}
   h2{font-size:clamp(28px,3.2vw,44px);line-height:1.3;margin:0 0 40px;letter-spacing:-.02em}
-  #work .wkLead{margin:0 0 14px;font-size:clamp(15px,1.3vw,18px);font-weight:700;letter-spacing:.04em;color:#d9a441}
-  #work .wkSub{margin:-14px 0 44px;color:#9ea8ba;font-size:clamp(16px,1.4vw,20px)}
+  /* the whole service chapter fits one screen: wider row, short preview strips, compact card text
+     (bottom padding leaves room for the slanted top edge of SKILLS, which overlaps this section) */
+  #work{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+    padding-top:5svh;padding-bottom:calc(4svh + clamp(36px,5.5vw,80px));padding-inline:max(clamp(24px,5vw,80px),calc((100% - 1240px)/2))}
+  #work h2{font-size:clamp(26px,2.6vw,38px);margin-bottom:12px}
+  #work .cards{gap:14px}
+  #work .card{padding:16px 22px}
+  #work .shot{width:calc(100% + 44px);margin:-16px -22px 12px;height:clamp(56px,calc(16svh - 54px),110px)}
+  #work .shot.phones img{top:14px}#work .shot.phones img:nth-child(2){top:8px}
+  #work .shot.desk img.d{top:12px}#work .shot.desk img.m{top:24px}
+  #work .card h3{font-size:19px}
+  #work .card .one{font-size:14.5px;margin:6px 0 8px}
+  #work .card ul{font-size:13px;line-height:1.55;margin-bottom:8px}
+  #work .card .tech{font-size:12px}
+  #work .card .link{font-size:13px;margin-top:4px}
+  #work .wkLead{margin:0 0 10px;font-size:clamp(15px,1.3vw,18px);font-weight:700;letter-spacing:.04em;color:#d9a441}
+  #work .wkSub{margin:-4px 0 18px;color:#9ea8ba;font-size:clamp(16px,1.4vw,20px)}
   /* service previews: one still cover per card, nothing to click */
   .shot{display:block;width:calc(100% + 60px);margin:-30px -30px 24px;padding:0;border:0;border-bottom:1px solid var(--line);
     border-radius:18px 18px 0 0;overflow:hidden;position:relative;height:260px;background:#e9e2dc}
