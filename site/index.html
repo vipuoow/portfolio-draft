@@ -630,7 +630,7 @@ function align(a,b){a=[...a];b=[...b];const D=Array.from({length:a.length+1},()=
     else{out.push({ch:b[j],t:'add'});j++;}}
   return out;}
 let cur=-1,mode='';
-const FILL_END=0.7,PUSH_AT=0.8,EMPTY=0.16; // per sentence step: fill 0–70%, hold full 70–80%, push 80–100%; empty letters at 16%
+const FILL_END=0.55,PUSH_AT=0.75,EMPTY=0.16; // per sentence step: fill 0–55%, rest full 55–75%, hand over 75–100%; empty letters at 16%
 function build(k){cur=k;
   if(k===N-1&&N>=2){mode='fold';const al=align(txt(N-2),txt(N-1));
     lineEl.innerHTML=al.map(o=>`<span class="m" data-t="${o.t}"><span class="c">${o.ch===' '?'&nbsp;':o.ch.replace(/</g,'&lt;')}</span></span>`).join('');}
@@ -646,13 +646,18 @@ function render(p){ // p: 0..N (sentence index + local progress)
     cs.forEach((c,i)=>{const f=clamp(F*n-i);c.style.color=`rgba(42,34,29,${(EMPTY+(1-EMPTY)*f).toFixed(3)})`;});
     if(nx)nx.querySelectorAll('.c').forEach(c=>{c.style.color=`rgba(42,34,29,${EMPTY})`;});
     const t=(k<N-2)?clamp((u-PUSH_AT)/(1-PUSH_AT)):0;
-    const eo=1-(1-t)**3;                                   // ease-out: the push starts strong
-    const back=t<1?1+2.2*(t-1)**3+1.2*(t-1)**2:1;          // ease-out with a small overshoot for the arriving line
-    now.style.opacity=Math.max(0,1-eo*1.7).toFixed(3);   // the old line clears out early so the two barely overlap
-    if(nx)nx.style.opacity=eo.toFixed(3);
+    // smooth hand-over: the full sentence drifts up and fades while the next one glides in from below,
+    // both on one gentle ease-in-out curve, and the next one only becomes solid after the old one has left
+    const io=t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+    const outA=clamp(1-io*1.4),inA=clamp((io-0.25)/0.75);
+    now.style.opacity=outA.toFixed(3);
+    if(nx)nx.style.opacity=inA.toFixed(3);
     if(REDUCE)return k;
-    now.style.transform=`translateY(${(-eo*1.3).toFixed(3)}em)`;now.style.filter=`blur(${(eo*3).toFixed(1)}px)`;
-    if(nx){nx.style.transform=`translateY(${((1-back)*1.1).toFixed(3)}em)`;nx.style.filter=`blur(${((1-eo)*4).toFixed(1)}px)`;}}
+    now.style.transform=`translateY(${(-io*0.8).toFixed(3)}em)`;now.style.filter=`blur(${(io*2).toFixed(1)}px)`;
+    if(nx){nx.style.transform=`translateY(${((1-io)*0.8).toFixed(3)}em)`;nx.style.filter=`blur(${((1-inA)*2).toFixed(1)}px)`;}
+    // a small "done" beat when the last letter fills: the sentence settles with a soft lift and back
+    const done=clamp((u-FILL_END)/0.08),beat=Math.sin(Math.PI*done)*(u<PUSH_AT?1:0);
+    if(t===0)now.style.transform=`translateY(${(-beat*0.06).toFixed(3)}em)`;}
   else{const t=clamp(u/0.7);const del=clamp(t/0.5),add=clamp((t-0.45)/0.55);
     lineEl.querySelectorAll('.m').forEach(m=>{const c=m.firstElementChild,w=m.dataset.w||(m.dataset.w=m.scrollWidth);
       if(m.dataset.t==='del'){m.style.maxWidth=(w*(1-del))+'px';c.style.opacity=1-del;c.style.filter=`blur(${del*6}px)`;}
