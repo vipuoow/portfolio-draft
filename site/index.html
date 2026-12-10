@@ -1071,16 +1071,26 @@ onScroll();
    extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;nextAuto.length=0;newBtn.textContent=btnLabel;newBtn.classList.remove('used');
    while(lanes.length>5){lanes.pop().remove();piles.pop().remove();tallies.pop().remove();LY.pop();}born.length=0;C.length=5;t=0;lc=0;capIdx=-1;draw(0);}
  let gone=false;   // set once chapter 2 has completely left the screen
- // scrolling is held until the story reaches its 3rd step (기술로 구현, 6 s), so the opening is seen in full
+ // scrolling is held until the story reaches its 3rd step (기술로 구현, 6 s), so the opening is seen in full.
+ // It is "armed" while you are above chapter 2 (in chapter 1); scrolling down into it — however fast — is caught:
+ // the wheel that would cross in is swallowed, the page settles on chapter 2, and it stays there until 6 s.
+ // Coming back up from chapter 3 never arms it, so you can pass through freely.
  const LOCK_T=6000,aboutEl=document.getElementById('about'),KEYS=new Set(['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End']);
- let lastY=scrollY,goingDown=true;addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)goingDown=y>lastY;lastY=y;},{passive:true});   // direction of the latest scroll
- let locked=false,fromAbove=false;   // only held when arriving from chapter 1 (scrolling down), never when coming back up from chapter 3
- const stop=e=>{if(locked&&(e.type!=='keydown'||KEYS.has(e.code)))e.preventDefault();};
+ const topOf=()=>aboutEl.getBoundingClientRect().top,CATCH=()=>innerHeight*0.35;
+ let locked=false,lockedAt=0,armed=!reduce&&topOf()>0;
+ function catchIt(smooth){armed=false;locked=true;lockedAt=performance.now();if(t>0){gone=false;reset();}
+   scrollTo({top:scrollY+topOf(),behavior:smooth?'smooth':'instant'});}
+ const stop=e=>{
+   if(locked){if(e.type!=='keydown'||KEYS.has(e.code))e.preventDefault();return;}
+   if(armed&&e.type==='wheel'&&e.deltaY>0&&topOf()-e.deltaY<=CATCH()){e.preventDefault();catchIt(true);}};
  ['wheel','touchmove','keydown'].forEach(n=>addEventListener(n,stop,{passive:false}));
- function lock(on){if(locked===on)return;locked=on;if(on)scrollTo({top:scrollY+aboutEl.getBoundingClientRect().top,behavior:'smooth'});}
- setInterval(()=>{if(!reduce)lock(vis&&fromAbove&&t<LOCK_T);},100);
+ addEventListener('scroll',()=>{const top=topOf();
+   if(!reduce&&top>=innerHeight*0.5&&!locked)armed=true;                      // back up in chapter 1: arm again
+   else if(armed&&top<=CATCH())catchIt(top<0?false:true);           // keyboard, scrollbar or touch fling got past the wheel check
+   else if(locked&&top<-2)scrollTo({top:scrollY+top,behavior:'instant'});},{passive:true});
+ setInterval(()=>{if(locked&&(t>=LOCK_T||performance.now()-lockedAt>LOCK_T+4000))locked=false;},100);   // safety: never hold longer than 10 s
  if(!reduce){draw(0);
-   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){fromAbove=goingDown;if(gone){gone=false;reset();}play();}},{threshold:.6}).observe(wrap);
+   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(gone){gone=false;reset();}play();}},{threshold:.6}).observe(wrap);
    new IntersectionObserver(es=>{if(!es[0].isIntersecting&&t>0)gone=true;},{threshold:0}).observe(document.getElementById('about'));}
  // text edited in edit mode → caption follows
  document.querySelectorAll('#aiSrc [data-k]').forEach(e=>e.addEventListener('input',()=>{capIdx=-1;draw(Math.min(t,END+400));}));}
