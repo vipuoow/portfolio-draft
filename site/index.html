@@ -222,12 +222,13 @@
   /* chapter 2 fills exactly one screen (nothing else visible) and the page snaps to it when you scroll close */
   html{scroll-snap-type:y proximity}
   /* the next chapter's brush edge overlaps the bottom of this one, so the section is one screen + that edge, keeping the edge below the fold */
-  #about{scroll-snap-align:start;scroll-snap-stop:normal;min-height:calc(100svh + clamp(36px,5.5vw,80px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
-    padding-top:clamp(56px,9svh,110px)!important;padding-bottom:calc(clamp(24px,4svh,48px) + clamp(36px,5.5vw,80px))!important}
-  .aiCap{min-height:2.7em;margin:0 0 4px;text-align:center;font-size:clamp(27px,3vw,42px);font-weight:500;line-height:1.35;letter-spacing:-.025em;color:rgba(47,58,79,.6)}
+  #about{--pt:clamp(36px,6svh,72px);--pb:clamp(10px,1.5svh,20px);--cap:clamp(27px,3vw,42px);
+    scroll-snap-align:start;scroll-snap-stop:normal;min-height:calc(100svh + clamp(36px,5.5vw,80px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+    padding:var(--pt) clamp(16px,3vw,56px) calc(var(--pb) + clamp(36px,5.5vw,80px))!important}
+  .aiCap{min-height:2.7em;margin:0 0 16px;text-align:center;font-size:var(--cap);font-weight:500;line-height:1.35;letter-spacing:-.025em;color:rgba(47,58,79,.6)}
   .aiCap strong{font-weight:800;color:var(--ink)}
   /* stage and button bar share one centred width that keeps caption + scene inside one screen */
-  .aiBar,.aiWrap{width:min(100%,calc((100svh - clamp(56px,9svh,110px) - clamp(24px,4svh,48px) - 2.7*clamp(27px,3vw,42px) - 60px)*16/9));margin-inline:auto}
+  .aiBar,.aiWrap{width:min(100%,calc((100svh - var(--pt) - var(--pb) - 2.7*var(--cap) - 70px)*16/9));margin-inline:auto}
   .aiBar{display:flex;justify-content:flex-end;height:38px;margin-bottom:14px}
   @media (max-width:700px){.aiBar,.aiWrap{width:100%}.aiBar{height:30px;margin-bottom:8px}}
   .aiCap p{margin:0;white-space:pre-line;transition:opacity .25s,transform .25s}
