@@ -266,6 +266,9 @@
   @keyframes cvFlow{0%{stroke-dashoffset:1;opacity:0}12%{opacity:.85}80%{opacity:.85}100%{stroke-dashoffset:0;opacity:0}}
   .cvJuvis>*:not(.cvCurve){position:relative}
   .cvJuvis>.cvNo{position:absolute}
+  /* SKT: SK red sweeping into SK orange, like the butterfly logo */
+  .cvSk{background:linear-gradient(125deg,#ea002c 0%,#ea002c 52%,#f15a22 78%,#f47725 100%)}
+  .cvSk .cvRow dt{color:#ffd2b0}
   /* pop-in when a panel arrives (class .on is set by the script) */
   .cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1)}
   .cvP h3{transform:translateY(40px) scale(.92);transform-origin:0 100%}
@@ -526,7 +529,7 @@
         <div class="cvSide"><div class="cvHead"><h3 data-k="k2.t">JUVIS 다이어트 서비스</h3><p data-k="k2.s">구축부터 앱, 운영까지 · 서비스 책임</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k2.when">2019.01 ~ 2025.12 (구축 → 앱 → 운영)</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k2.co">(주)오픈잇 · 과장</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k2.cl">JUVIS</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k2.duty">구축: API 공통 허브 (전체 서비스 로직 처리)<br>앱: WebView 고객 정보·계약·다이어트 프로그램 관리<br>운영: 정책 수립, 서비스 운영, 고객 계약 관리</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k2.res">기획팀과의 소통 방식을 바꿔 VOC 응답 속도 3배, 고객 이탈률 26% 감소. 사용자 앱 기한 내 출시</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k2.tech">Java · JavaScript · React · SQL</dd></div></dl></div>
       </article>
-      <article class="cvP" style="--pc:#7a5cff;--pf:#ffffff;--pa:#ffd23f">
+      <article class="cvP cvSk" style="--pc:#ea002c;--pf:#ffffff;--pa:#ffb27a">
         <div class="cvNo" aria-hidden="true">03</div>
         <figure class="cvShot" style="--ar:2.500"><div class="cvGlass"><img src="shots/skt-aws.webp" alt="SK텔레콤과 AWS 로고" loading="lazy" width="1000" height="400"></div><figcaption>출처: SK텔레콤(<a href="https://news.sktelecom.com" target="_blank" rel="noopener">news.sktelecom.com</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k5.t">SKT AWS 5GX CAP</h3><p data-k="k5.s">API · 웹 어드민</p></div>
