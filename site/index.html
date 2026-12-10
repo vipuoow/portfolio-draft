@@ -285,6 +285,21 @@
   @keyframes cvFlap{50%{transform:scaleX(.18)}}
   @keyframes cvRest{0%,70%,100%{transform:scaleX(1)}80%{transform:scaleX(.35)}90%{transform:scaleX(.9)}}
   @media (prefers-reduced-motion:reduce){.cvSk.on .cvFly{animation:none;opacity:1;transform:rotate(-4deg)}.cvSk.on .cvFly .wl,.cvSk.on .cvFly .wr{animation:none}}
+  /* Weather Pong: a sky-blue panel where snow falls and slowly piles up on the title, the label, the picture and the table */
+  .cvSnow{background:linear-gradient(180deg,#0a7fdc 0%,#2a9cf0 45%,#7cccff 100%)}
+  .cvSnow .cvRow dt{color:#ffe27a}
+  .cvSnow .cvRow{border-bottom-color:rgba(255,255,255,.35)}
+  .cvFlakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .cvSnow .cvT1{display:inline-block}
+  .cvSnow :is(.cvT1,.cvHead p,.cvShot,.cvMeta){position:relative}
+  .snowcap{position:absolute;left:-.25em;right:-.25em;bottom:100%;height:0;pointer-events:none;z-index:2;
+    background:radial-gradient(ellipse 50% 100% at 50% 100%,#fff 92%,transparent 96%) 0 100%/26px 100% repeat-x,
+               radial-gradient(ellipse 50% 100% at 50% 100%,#fff 92%,transparent 96%) 13px 100%/34px 80% repeat-x;
+    filter:drop-shadow(0 2px 2px rgba(10,80,150,.25));transition:height .3s}
+  .cvHead p .snowcap,.cvMeta .snowcap{left:-4px;right:-4px}
+  .cvShot>.snowcap{left:6px;right:6px}
+  .cvSnow.on .snowcap{height:var(--snow,12px);transition:height 9s cubic-bezier(.3,0,.4,1) 1.2s}
+  .cvSnow.on .cvT1 .snowcap{--snow:.16em}
   /* pop-in when a panel arrives (class .on is set by the script) */
   .cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1)}
   .cvP h3{transform:translateY(40px) scale(.92);transform-origin:0 100%}
@@ -553,10 +568,11 @@
             <g class="wr"><path d="M52 44 C 58 25, 75 9, 97 3 C 93 26, 75 42, 52 44 Z" fill="#f47725"/><path d="M52 46 C 67 50, 85 62, 88 85 C 69 87, 55 68, 52 46 Z" fill="#ea002c"/></g></svg></i></span> CAP</h3><p data-k="k5.s">API · 웹 어드민</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k5.when">2020.09 ~ 2021.03</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k5.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k5.cl">SKT</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k5.duty">MSA 개발 (API·웹 어드민)</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k5.res">MSA 구조 적용으로 장애 대응 시간 단축</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k5.tech">Java · Vue.js · SQL · MSA</dd></div></dl></div>
       </article>
-      <article class="cvP" style="--pc:#ff9f1c;--pf:#2a1600;--pa:#fff8f0">
+      <article class="cvP cvSnow" style="--pc:#0b84e3;--pf:#ffffff;--pa:#ffe27a">
+        <canvas class="cvFlakes" aria-hidden="true"></canvas>
         <div class="cvNo" aria-hidden="true">04</div>
         <figure class="cvShot" style="--ar:0.628"><div class="cvGlass"><img src="shots/weatherpong.webp" alt="웨더퐁 앱 첫 화면" loading="lazy" width="628" height="1000"></div><figcaption>출처: SK플래닛 웨더퐁 앱 화면</figcaption></figure>
-        <div class="cvSide"><div class="cvHead"><h3 data-k="k6.t">Weather Planet 웨더퐁</h3><p data-k="k6.s">날씨 데이터 수집·보정, 웹</p></div>
+        <div class="cvSide"><div class="cvHead"><h3 data-k="k6.t"><span class="cvT1">Weather Planet</span> 웨더퐁</h3><p data-k="k6.s">날씨 데이터 수집·보정, 웹</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k6.when">2018.04 ~ 2019.01</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k6.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k6.cl">SK TechX</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k6.duty">대규모 날씨 데이터 수집·정제</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k6.tech">Java · Node.js</dd></div></dl></div>
       </article>
       <article class="cvP" style="--pc:#14183a;--pf:#ffd23f;--pa:#ff5d5d">
@@ -925,6 +941,19 @@ onScroll();
    const pos=k+e,inView=r.top<innerHeight*0.45&&r.bottom>innerHeight*0.55,idx=inView?Math.round(pos):-1;
    if(idx!==cur){cur=idx;ps.forEach((p,i)=>p.classList.toggle('on',i===idx));}}
  const go=()=>{if(!raf)raf=requestAnimationFrame(slide);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);slide();}
+// Weather Pong panel: snow keeps falling while the panel is in front; little snow caps grow on the title, label, picture and table
+{const panel=document.querySelector('.cvSnow');if(panel){
+ panel.querySelectorAll('.cvT1,.cvHead p,.cvShot,.cvMeta').forEach(el=>{const c=document.createElement('i');c.className='snowcap';c.setAttribute('aria-hidden','true');el.appendChild(c);});
+ const cv=panel.querySelector('.cvFlakes'),ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let flakes=[],raf=0,last=0,W=0,H=0,dpr=1;
+ const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+   const n=Math.round(W*H/9000);flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.8,v:25+Math.random()*45,s:Math.random()*6.28,w:.4+Math.random()*1.2}));};
+ function frame(t){raf=0;const dt=last?Math.min(.05,(t-last)/1000):.016;last=t;ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.9)';
+   for(const f of flakes){f.y+=f.v*dt;f.s+=f.w*dt;f.x+=Math.sin(f.s)*14*dt;if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+     ctx.globalAlpha=.45+f.r/5.6;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}
+   if(panel.classList.contains('on'))raf=requestAnimationFrame(frame);else{ctx.clearRect(0,0,W,H);last=0;}}
+ if(!reduce){new MutationObserver(()=>{if(panel.classList.contains('on')&&!raf){if(!W)size();last=0;raf=requestAnimationFrame(frame);}}).observe(panel,{attributes:true,attributeFilter:['class']});
+   addEventListener('resize',()=>{if(W)size();});}}}
 // pictures in the career panels lean toward the mouse and grow a little
 document.querySelectorAll('.cvShot').forEach(f=>{const img=f.querySelector('img');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
