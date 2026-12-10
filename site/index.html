@@ -290,6 +290,21 @@
   .cvSnow .cvRow dt{color:#ffe27a}
   .cvSnow .cvRow{border-bottom-color:rgba(255,255,255,.35)}
   .cvFlakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  /* 법무부 (location monitoring): a control-room screen behind — map grid, streets, a no-go zone, radar sweep, a tracked route with a moving signal */
+  .cvHud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .cvMoj>*:not(.cvHud):not(.cvNo){position:relative}
+  .cvHud .road path{fill:none;stroke:#0b2a5b;stroke-opacity:.08;stroke-width:14;stroke-linecap:round}
+  .cvHud .fence{fill:rgba(198,12,48,.05);stroke:#c60c30;stroke-opacity:.5;stroke-width:2;stroke-dasharray:8 7;animation:hudDash 1.2s linear infinite}
+  .cvHud .radar circle,.cvHud .radar path{fill:none;stroke:#0b2a5b;stroke-opacity:.14;stroke-width:1.5;stroke-dasharray:3 6}
+  .cvHud .trk{fill:none;stroke:#0b2a5b;stroke-opacity:.35;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+  .cvHud .pin circle{fill:#0b2a5b;fill-opacity:.55}.cvHud .pin .ring{fill:none;stroke:#0b2a5b;stroke-width:2}
+  .cvHud .head circle{fill:#c60c30}.cvHud .head .halo{fill:rgba(198,12,48,.18)}
+  .cvHud .corner path{fill:none;stroke:#0b2a5b;stroke-opacity:.35;stroke-width:3}
+  .cvHud .rec{fill:#c60c30}
+  .cvHud .hudTxt{font:600 13px ui-monospace,Consolas,monospace;letter-spacing:.14em;fill:#c60c30;fill-opacity:.7}
+  .cvHud .hudTxt.big{fill:#0b2a5b;fill-opacity:.6;font-size:15px}
+  @keyframes hudDash{to{stroke-dashoffset:-15}}
+  @media (prefers-reduced-motion:reduce){.cvHud .sweep,.cvHud .head{display:none}.cvHud .fence{animation:none}}
   /* 법무부: white panel, the see-through logo inside a glass card */
   .cvLogo .cvGlass{background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(232,238,248,.55));border-color:rgba(11,42,91,.14)}   /* glass on a white page: a faint blue tint so the edge shows */
   .cvLogo .cvGlass:before{box-shadow:inset 0 0 0 1px rgba(11,42,91,.08),inset 0 14px 24px -14px rgba(255,255,255,.9)}
@@ -570,6 +585,32 @@
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k6.when">2018.04 ~ 2019.01</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k6.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k6.cl">SK TechX</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k6.duty">대규모 날씨 데이터 수집·정제</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k6.tech">Java · Node.js · Kafka · Redis</dd></div></dl></div>
       </article>
       <article class="cvP cvMoj" style="--pc:#ffffff;--pf:#0b2a5b;--pa:#c60c30">
+        <svg class="cvHud" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="hudGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#0b2a5b" stroke-opacity=".07"/></pattern>
+            <linearGradient id="hudSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c60c30" stop-opacity="0"/><stop offset="1" stop-color="#c60c30" stop-opacity=".22"/></linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#hudGrid)"/>
+          <!-- streets -->
+          <g class="road"><path d="M0 640 C 300 610, 520 720, 830 650 S 1300 560, 1600 620"/><path d="M560 0 C 600 220, 520 420, 640 900"/><path d="M0 250 C 260 300, 420 190, 760 260 S 1200 360, 1600 300"/><path d="M1120 0 C 1060 300, 1180 560, 1100 900"/></g>
+          <!-- no-go zone -->
+          <polygon class="fence" points="620,700 790,665 880,760 800,860 630,835"/>
+          <text class="hudTxt" x="625" y="688">RESTRICTED ZONE</text>
+          <!-- radar around the logo -->
+          <g class="radar"><circle cx="400" cy="450" r="140"/><circle cx="400" cy="450" r="250"/><circle cx="400" cy="450" r="360"/><path d="M400 70V830M20 450H780"/></g>
+          <g class="sweep"><path d="M400 450 L760 450 A360 360 0 0 0 712 270 Z" fill="url(#hudSweep)"/>
+            <animateTransform attributeName="transform" type="rotate" from="0 400 450" to="-360 400 450" dur="5s" repeatCount="indefinite"/></g>
+          <!-- tracked route and the moving signal -->
+          <path id="hudTrk" class="trk" d="M150 820 C 260 720, 300 600, 430 560 S 660 470, 780 520 S 900 640, 860 700 S 760 760, 700 770"/>
+          <g class="pin"><circle cx="430" cy="560" r="6"/><circle class="ring" cx="430" cy="560" r="6"><animate attributeName="r" values="6;26" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.2s" repeatCount="indefinite"/></circle></g>
+          <g class="pin"><circle cx="780" cy="520" r="6"/><circle class="ring" cx="780" cy="520" r="6"><animate attributeName="r" values="6;26" dur="2.2s" begin=".7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.2s" begin=".7s" repeatCount="indefinite"/></circle></g>
+          <g class="head"><circle r="16" class="halo"><animate attributeName="r" values="9;24;9" dur="1.4s" repeatCount="indefinite"/></circle><circle r="7"/>
+            <animateMotion dur="11s" repeatCount="indefinite" calcMode="linear"><mpath href="#hudTrk"/></animateMotion></g>
+          <!-- screen frame -->
+          <g class="corner"><path d="M110 90V40H160"/><path d="M1440 40H1490V90"/><path d="M110 810V860H160"/><path d="M1440 860H1490V810"/></g>
+          <circle class="rec" cx="134" cy="68" r="6"><animate attributeName="opacity" values="1;.15;1" dur="1.2s" repeatCount="indefinite"/></circle>
+          <text class="hudTxt big" x="150" y="74">LIVE TRACKING</text>
+        </svg>
         <div class="cvNo" aria-hidden="true">05</div>
         <figure class="cvShot cvLogo" style="--ar:0.8"><div class="cvGlass"><img src="shots/moj.webp" alt="법무부 로고" loading="lazy" width="350" height="526"></div><figcaption>출처: 법무부(<a href="https://www.moj.go.kr" target="_blank" rel="noopener">www.moj.go.kr</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k7.t">전자발찌 연구과제</h3><p data-k="k7.s">유지보수</p></div>
