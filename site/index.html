@@ -233,12 +233,15 @@
   .cvRow{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
   .cvRow dt{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--pa);padding-top:3px}
   .cvRow dd{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.55;word-break:keep-all;font-weight:500}
-  /* project picture under the title: a tilted card that drops in a beat after the text */
-  .cvShot{margin:clamp(18px,3svh,32px) 0 0;max-width:min(100%,560px)}
-  .cvShot img{display:block;width:100%;height:auto;border-radius:12px;border:4px solid var(--pf);box-shadow:10px 12px 0 var(--pa);
-    max-height:34svh;object-fit:cover;opacity:0;transform:translateY(30px) rotate(-5deg) scale(.9);transition:opacity .35s .3s,transform .6s cubic-bezier(.2,1.5,.4,1) .3s}
-  .cvP.on .cvShot img{opacity:1;transform:rotate(-2deg)}
-  .cvShot figcaption{font-size:11px;opacity:.6;margin-top:16px}
+  /* a panel with a picture: picture on the left, title + facts on the right */
+  .cvShot{margin:0;align-self:center;justify-self:start;width:min(100%,620px);perspective:900px}
+  .cvShot img{display:block;width:100%;height:auto;max-height:44svh;object-fit:cover;border-radius:14px;border:4px solid var(--pf);box-shadow:0 24px 40px -18px rgba(20,24,58,.55);
+    opacity:0;transform:translateY(30px) rotate(-5deg) scale(.9);transition:opacity .35s .15s,transform .6s cubic-bezier(.2,1.5,.4,1) .15s,box-shadow .3s}
+  .cvP.on .cvShot img{opacity:1;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) scale(var(--sc,1))}
+  .cvP.on .cvShot.tilt img{transition:transform .12s ease-out,box-shadow .3s;box-shadow:0 34px 50px -20px rgba(20,24,58,.6)}
+  .cvShot figcaption{font-size:11px;opacity:.7;margin-top:12px;text-align:right}.cvShot figcaption a{color:inherit}
+  .cvSide{align-self:center}.cvSide .cvHead{margin-bottom:clamp(18px,3svh,30px)}
+  .cvSide .cvHead h3{font-size:clamp(36px,4.4vw,72px)}
   /* pop-in when a panel arrives (class .on is set by the script) */
   .cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1)}
   .cvP h3{transform:translateY(40px) scale(.92);transform-origin:0 100%}
@@ -479,9 +482,9 @@
       </article>
       <article class="cvP" style="--pc:#ffd23f;--pf:#14183a;--pa:#e63946">
         <div class="cvNo" aria-hidden="true">01</div>
-        <div class="cvHead"><h3 data-k="k1.t">프로젝트 한강</h3><p data-k="k1.s">국민은행 CBDC 디지털 예금토큰·바우처 플랫폼</p>
-          <figure class="cvShot"><img src="shots/hangang.webp" alt="한국은행 디지털화폐 테스트 프로젝트 한강 소개 이미지" loading="lazy" width="960" height="540"><figcaption>이미지: 한국은행</figcaption></figure></div>
-        <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k1.when">2026.08 ~ 현재</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k1.co">(주)아톤 · 프리랜서</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k1.cl">국민은행 DT추진부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k1.duty">CBDC 통화관리, 예금토큰 발행관리, 플랫폼 백엔드·관리자 화면 관리, 소스 관리, 송금·결제 테스트</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k1.res">전기차 충전 보조금 바우처, 한국전력 시설부담금 납부 등 실거래 사업 연계</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k1.tech">Java 17 · Spring Boot 3 · Kafka · Redis · Hyperledger Besu</dd></div></dl>
+        <figure class="cvShot"><img src="shots/hangang.webp" alt="한국은행 디지털화폐 테스트 프로젝트 한강 소개 이미지" loading="lazy" width="960" height="540"><figcaption>이미지 출처: 한국은행 · <a href="https://www.bok.or.kr" target="_blank" rel="noopener">www.bok.or.kr</a></figcaption></figure>
+        <div class="cvSide"><div class="cvHead"><h3 data-k="k1.t">프로젝트 한강</h3><p data-k="k1.s">국민은행 CBDC 디지털 예금토큰·바우처 플랫폼</p></div>
+        <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k1.when">2026.08 ~ 현재</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k1.co">(주)아톤 · 프리랜서</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k1.cl">국민은행 DT추진부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k1.duty">CBDC 통화관리, 예금토큰 발행관리, 플랫폼 백엔드·관리자 화면 관리, 소스 관리, 송금·결제 테스트</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k1.res">전기차 충전 보조금 바우처, 한국전력 시설부담금 납부 등 실거래 사업 연계</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k1.tech">Java 17 · Spring Boot 3 · Kafka · Redis · Hyperledger Besu</dd></div></dl></div>
       </article>
       <article class="cvP" style="--pc:#ff5d5d;--pf:#fff8f0;--pa:#14183a">
         <div class="cvNo" aria-hidden="true">02</div>
@@ -868,6 +871,12 @@ onScroll();
    const inView=r.top<innerHeight*0.45&&r.bottom>innerHeight*0.55,idx=inView?Math.round(pos):-1;
    if(idx!==cur){cur=idx;ps.forEach((p,i)=>p.classList.toggle('on',i===idx));}}
  const go=()=>{if(!raf)raf=requestAnimationFrame(slide);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);slide();}
+// pictures in the career panels lean toward the mouse and grow a little
+document.querySelectorAll('.cvShot').forEach(f=>{const img=f.querySelector('img');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
+  img.addEventListener('mousemove',e=>{const r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    f.classList.add('tilt');f.style.setProperty('--rx',(x*14).toFixed(2)+'deg');f.style.setProperty('--ry',(-y*12).toFixed(2)+'deg');f.style.setProperty('--sc','1.1');});
+  img.addEventListener('mouseleave',()=>{f.classList.remove('tilt');['--rx','--ry','--sc'].forEach(v=>f.style.removeProperty(v));});});
 // ================= ABOUT: 31-second story (plays when it comes into view; leaving the chapter and coming back plays it again from the start) =================
 {const about=document.getElementById('about'),wrap=about.querySelector('.aiWrap'),stage=document.getElementById('aiStage');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
