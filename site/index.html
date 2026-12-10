@@ -49,7 +49,7 @@
 
 
   /* ---------- hero (scroll-driven) ---------- */
-  #hero{position:relative;height:calc(100vh + 6 * 75vh)}
+  #hero{position:relative;height:calc(100vh + 6 * 90vh)} /* 90vh of scrolling per sentence */
   #heroSticky{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden}
   #stage{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0}
   #stage img,#stage svg,.layer{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
@@ -630,7 +630,7 @@ function align(a,b){a=[...a];b=[...b];const D=Array.from({length:a.length+1},()=
     else{out.push({ch:b[j],t:'add'});j++;}}
   return out;}
 let cur=-1,mode='';
-const FILL_END=0.55,PUSH_AT=0.75,EMPTY=0.16; // per sentence step: fill 0–55%, rest full 55–75%, hand over 75–100%; empty letters at 16%
+const FILL_END=0.5,PUSH_AT=0.8,EMPTY=0.16,LAST_W=4; // per sentence step: fill 0–50%, rest full 50–80%, hand over 80–100%; the last letter takes 4 letters' worth of scrolling
 function build(k){cur=k;
   if(k===N-1&&N>=2){mode='fold';const al=align(txt(N-2),txt(N-1));
     lineEl.innerHTML=al.map(o=>`<span class="m" data-t="${o.t}"><span class="c">${o.ch===' '?'&nbsp;':o.ch.replace(/</g,'&lt;')}</span></span>`).join('');}
@@ -642,8 +642,11 @@ function render(p){ // p: 0..N (sentence index + local progress)
   if(mode==='plain'){const now=lineEl.querySelector('.now'),nx=lineEl.querySelector('.next');
     // every sentence works the same way: scrolling fills it letter by letter (0 → FILL_END),
     // it stays full for a moment, then the next (still empty) sentence rises from below and pushes it up
-    const F=clamp(u/FILL_END),cs=now.querySelectorAll('.c'),n=cs.length;
-    cs.forEach((c,i)=>{const f=clamp(F*n-i);c.style.color=`rgba(42,34,29,${(EMPTY+(1-EMPTY)*f).toFixed(3)})`;});
+    const F=clamp(u/FILL_END),cs=[...now.querySelectorAll('.c')];
+    let last=cs.length-1;while(last>0&&!cs[last].textContent.trim())last--;   // last visible letter
+    const W=last+LAST_W;let acc=0;                                          // the last letter fills slowly
+    cs.forEach((c,i)=>{const w=i===last?LAST_W:(i>last?0:1);const f=w?clamp((F*W-acc)/w):1;acc+=w;
+      c.style.color=`rgba(42,34,29,${(EMPTY+(1-EMPTY)*f).toFixed(3)})`;});
     if(nx)nx.querySelectorAll('.c').forEach(c=>{c.style.color=`rgba(42,34,29,${EMPTY})`;});
     const t=(k<N-2)?clamp((u-PUSH_AT)/(1-PUSH_AT)):0;
     // smooth hand-over: the full sentence drifts up and fades while the next one glides in from below,
