@@ -63,6 +63,7 @@
   #headline.placed{transform:translateY(-50%)}
   #line .ln{display:block;will-change:opacity,transform,filter}
   #line .ln.next{position:absolute;left:0;top:0;width:100%;opacity:0}
+  #line .ln .c{display:inline;white-space:normal} /* break lines between words, not inside them */
   #line .c{display:inline-block;white-space:pre;will-change:opacity,transform,filter}
   #line .m{display:inline-block;white-space:pre;overflow:hidden;vertical-align:bottom}
   /* "scroll down" cue: three chevrons that light up one after another like a turn signal.
@@ -629,17 +630,22 @@ function align(a,b){a=[...a];b=[...b];const D=Array.from({length:a.length+1},()=
     else{out.push({ch:b[j],t:'add'});j++;}}
   return out;}
 let cur=-1,mode='';
+const FILL_END=0.7,PUSH_AT=0.8,EMPTY=0.16; // per sentence step: fill 0–70%, hold full 70–80%, push 80–100%; empty letters at 16%
 function build(k){cur=k;
   if(k===N-1&&N>=2){mode='fold';const al=align(txt(N-2),txt(N-1));
     lineEl.innerHTML=al.map(o=>`<span class="m" data-t="${o.t}"><span class="c">${o.ch===' '?'&nbsp;':o.ch.replace(/</g,'&lt;')}</span></span>`).join('');}
   else{mode='plain';const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
     // the next sentence waits just below and pushes the current one up while scrolling (not for the last two: they fold)
-    lineEl.innerHTML=`<span class="ln now">${esc(txt(k))}</span>`+(k<N-2?`<span class="ln next" aria-hidden="true">${esc(txt(k+1))}</span>`:'');}}
+    lineEl.innerHTML=`<span class="ln now">${chars(txt(k))}</span>`+(k<N-2?`<span class="ln next" aria-hidden="true">${chars(txt(k+1))}</span>`:'');}}
 function render(p){ // p: 0..N (sentence index + local progress)
   const k=Math.min(N-1,Math.floor(p)),u=p-k;if(k!==cur)build(k);
   if(mode==='plain'){const now=lineEl.querySelector('.now'),nx=lineEl.querySelector('.next');
-    // long readable middle; in the last 22% of each step the next sentence rises from below and pushes this one up
-    const t=(k<N-2)?clamp((u-0.78)/0.22):0;
+    // every sentence works the same way: scrolling fills it letter by letter (0 → FILL_END),
+    // it stays full for a moment, then the next (still empty) sentence rises from below and pushes it up
+    const F=clamp(u/FILL_END),cs=now.querySelectorAll('.c'),n=cs.length;
+    cs.forEach((c,i)=>{const f=clamp(F*n-i);c.style.color=`rgba(42,34,29,${(EMPTY+(1-EMPTY)*f).toFixed(3)})`;});
+    if(nx)nx.querySelectorAll('.c').forEach(c=>{c.style.color=`rgba(42,34,29,${EMPTY})`;});
+    const t=(k<N-2)?clamp((u-PUSH_AT)/(1-PUSH_AT)):0;
     const eo=1-(1-t)**3;                                   // ease-out: the push starts strong
     const back=t<1?1+2.2*(t-1)**3+1.2*(t-1)**2:1;          // ease-out with a small overshoot for the arriving line
     now.style.opacity=Math.max(0,1-eo*1.7).toFixed(3);   // the old line clears out early so the two barely overlap
@@ -657,7 +663,7 @@ let lastBang=false;
 function onScroll(){const r=hero.getBoundingClientRect(),total=hero.offsetHeight-innerHeight;
   const prog=clamp(-r.top/total);const p=prog*N*0.999;const k=render(p);
   const down=p<0.15;scrollCue.style.opacity=down?1:0;qc.classList.toggle('down',down); // arrow cursor until scrolling starts
-  const bang=p>=2.5;                 // sentence 3 fully revealed → realization
+  const bang=p>=2+FILL_END;          // sentence 3 completely filled → realization
   setGlyph(bang?'!':'?');qc.classList.toggle('think',!bang&&p>=1);
   if(bang&&!lastBang&&r.bottom>innerHeight*0.5)aha();lastBang=bang;
   if(r.bottom<80)qc.classList.remove('show');}
