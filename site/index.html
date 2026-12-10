@@ -1077,16 +1077,16 @@ onScroll();
  if(!reduce){
   const fill=document.createElement('p');fill.className='big bigFill';fill.setAttribute('aria-hidden','true');src.after(fill);
   let cs=[],punned=false,timers=[],flyEl=null;
-  function build(){fill.textContent='';const txt=src.textContent.trim();   // textContent keeps the line breaks even while the original is visually hidden
+  function buildFill(){fill.textContent='';const txt=src.textContent.trim();   // textContent keeps the line breaks even while the original is visually hidden
    let whyDone=false;
     const firstWord=txt.indexOf('왜')>=0&&txt.indexOf('왜')<txt.search(/\s/)?txt.search(/\s/):-1;   // '"왜"부터' and the space after it fold away
     [...txt].forEach((ch,i)=>{if(ch==='\n'){fill.append(document.createElement('br'));return;}
       const sp=document.createElement('span');sp.textContent=ch;
       sp.className=(!whyDone&&ch==='왜')?'c why':(i<=firstWord?'c gone':'c');if(ch==='왜')whyDone=true;fill.append(sp);});
     cs=[...fill.querySelectorAll('.c')];}
-  build();sec.classList.add('fx');
+  buildFill();sec.classList.add('fx');
   const EMPTY=.16,LAST_W=4;let raf=0;
-  function draw(){raf=0;const vh=innerHeight,r=fill.getBoundingClientRect();
+  function drawFill(){raf=0;const vh=innerHeight,r=fill.getBoundingClientRect();
     // starts when the line's top is at 85% of the screen, full when it reaches 35%
     const F=Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.5)));
     sec.classList.toggle('whyOn',F>0);sec.classList.toggle('full',F>=1);
@@ -1096,8 +1096,8 @@ onScroll();
     cs.forEach((c,i)=>{if(c.classList.contains('why')){acc+=1;return;}
       const w=i===last?LAST_W:(i>last?0:1);const f=w?Math.max(0,Math.min(1,(F*W-acc)/w)):1;acc+=w;
       c.style.color=`rgba(241,230,222,${(EMPTY+(1-EMPTY)*f).toFixed(3)})`;});}
-  const go=()=>{if(!raf)raf=requestAnimationFrame(draw);};
-  src.addEventListener('input',()=>{build();draw();});
+  const go=()=>{if(!raf)raf=requestAnimationFrame(drawFill);};
+  src.addEventListener('input',()=>{buildFill();drawFill();});
   // "…naver.com 매일 연락주세요." — the tail waits invisible next to the address
   const tail=document.createElement('span');tail.className='mailTail';tail.setAttribute('aria-hidden','true');
   tail.innerHTML='<span class="mae">매</span>'+[...'일 연락주세요.'].map(c=>`<span class="r">${c}</span>`).join('');
@@ -1121,7 +1121,7 @@ onScroll();
     },750);}
   function unpun(){punned=false;timers.forEach(clearTimeout);timers=[];flyEl&&flyEl.remove();flyEl=null;
     sec.classList.remove('pun','punDone');tail.querySelectorAll('.r').forEach(r=>r.classList.remove('on'));}
-  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);draw();   // only now: everything draw() may call exists
+  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);drawFill();   // only now: everything drawFill() may call exists
  }
  // the mail address copies itself; the mail app only opens if copying is not possible
  const tip=document.createElement('span');tip.className='copied';tip.textContent='복사됐어요 ✓';tip.setAttribute('role','status');mail.append(tip);
@@ -1241,7 +1241,8 @@ document.querySelectorAll('.cvShot').forEach(f=>{const img=f.querySelector('img'
  const ERR=[byLane[0][byLane[0].length-1],byLane[1][byLane[1].length-2],byLane[2][byLane[2].length-1],byLane[3][byLane[3].length-1],byLane[0][byLane[0].length-3],byLane[2][byLane[2].length-3]];
  ERR.forEach((o,j)=>{o.err=j;});
  let VW=1280,X=v=>v;
- function fit(){const w=wrap.clientWidth;VW=w<640?900:1280;const f=VW/1280;X=v=>v*f;
+ function fitStory(){const w=wrap.clientWidth;VW=w<640?900:1280;   // own name: a block 'function fit' would replace the first screen's fit()
+const f=VW/1280;X=v=>v*f;
    stage.classList.toggle('narrow',VW<1280);stage.style.width=VW+'px';
    // phones: room above the lanes for the glass request button
    const off=0;wrap.style.aspectRatio=off?'auto':'';wrap.style.height=off?(w*.8+off)+'px':'';
@@ -1424,7 +1425,7 @@ document.querySelectorAll('.cvShot').forEach(f=>{const img=f.querySelector('img'
  function frame(now){raf=0;if(!vis)return;const dt=last?Math.min(50,now-last):16;last=now;t+=dt;lc+=dt;draw(Math.min(t,END+400));flush();autoFeed();
    if(t<END+400)raf=requestAnimationFrame(frame);else if(moving()&&!lraf){llast=0;lraf=requestAnimationFrame(live);}}
  const play=()=>{if(!raf&&vis&&t<END+400){last=0;raf=requestAnimationFrame(frame);}};
- fit();addEventListener('resize',()=>{fit();draw(Math.min(t,END+400));});
+ fitStory();addEventListener('resize',()=>{fitStory();draw(Math.min(t,END+400));});
  if(reduce){t=END+400;draw(t);}
  function reset(){cancelAnimationFrame(raf);cancelAnimationFrame(lraf);raf=lraf=0;
    extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;nextAuto.length=0;newBtn.textContent=btnLabel;newBtn.classList.remove('used');
