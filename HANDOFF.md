@@ -3,7 +3,7 @@
 ## 바로 시작하기 (맥)
 
 ```bash
-gh repo clone vipuoow/portfolio-draft ~/dev/portfolio-draft
+gh repo clone vipuoow/uoowdev-portfolio ~/dev/portfolio-draft   # 저장소 이름 uoowdev-portfolio (2026-12-10 변경), 폴더 이름은 그대로
 open ~/dev/portfolio-draft/site/site.html        # 크롬/사파리로 열기
 ```
 

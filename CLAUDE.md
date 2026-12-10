@@ -1,4 +1,4 @@
-# portfolio-draft
+# uoowdev-portfolio (로컬 폴더: portfolio-draft)
 
 문인호 포트폴리오 사이트의 **디자인 시안** 저장소. 실제 사이트 코드가 아니라, 문구와 인터랙션을 정하기 위한 단일 HTML 시안이다.
 
