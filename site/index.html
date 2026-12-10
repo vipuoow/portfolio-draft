@@ -405,7 +405,7 @@
   <div id="aiSrc">소개 모션 문구 (편집 중에만 보여요 · 장면에 맞춰 바뀌고, 마지막 문구는 끝난 뒤 계속 보여요)
     <div data-k="ai.c1">*수많은 정보* 속에서</div>
     <div data-k="ai.c2">먼저 *업무*를 *이해*하고</div>
-    <div data-k="ai.c3">*해결 방향*을 잡습니다.</div>
+    <div data-k="ai.c3">알맞은 *기술*로 *구현*합니다.</div>
     <div data-k="ai.c4">이슈가 발생하면 *대응*하고</div>
     <div data-k="ai.c4b">*해결 방안*을 만들어 냅니다.</div>
     <div data-k="ai.c5">더 나은 흐름을 찾아 *적용*합니다.</div>
@@ -1005,7 +1005,7 @@ onScroll();
    extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;nextAuto.length=0;newBtn.textContent=btnLabel;
    while(lanes.length>5){lanes.pop().remove();piles.pop().remove();tallies.pop().remove();LY.pop();}born.length=0;C.length=5;t=0;lc=0;capIdx=-1;draw(0);}
  let gone=false;   // set once chapter 2 has completely left the screen
- // scrolling is held until the story reaches its 3rd step (해결 방향, 6 s), so the opening is seen in full
+ // scrolling is held until the story reaches its 3rd step (기술로 구현, 6 s), so the opening is seen in full
  const LOCK_T=6000,aboutEl=document.getElementById('about'),KEYS=new Set(['ArrowDown','ArrowUp','PageDown','PageUp','Space','Home','End']);
  let locked=false;
  const stop=e=>{if(locked&&(e.type!=='keydown'||KEYS.has(e.code)))e.preventDefault();};
