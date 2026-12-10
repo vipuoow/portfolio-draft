@@ -173,7 +173,12 @@
   @media (prefers-reduced-motion:reduce){#work{clip-path:none}.timeline:after{transform:none}.job:before{transform:none;opacity:1}}
   /* ===== ABOUT: 17-second story — a pile of information → think → Claude → sort & send out → errors come back → fixed, out again ===== */
   #about{position:relative}
-  .aiCap{min-height:2.9em;margin:0 0 14px;font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.02em}
+  .aiCap{min-height:2.7em;margin:0 0 4px;text-align:center;font-size:clamp(21px,2.3vw,32px);font-weight:500;line-height:1.35;letter-spacing:-.025em;color:rgba(47,58,79,.6)}
+  .aiCap strong{font-weight:800;color:var(--ink)}
+  /* stage, button bar and replay share one centred width that keeps the whole scene inside one screen */
+  .aiBar,.aiWrap,.aiBtns{width:min(100%,calc((100svh - 250px)*16/9));margin-inline:auto}
+  .aiBar{display:flex;justify-content:flex-end;height:38px;margin-bottom:14px}
+  @media (max-width:700px){.aiBar,.aiWrap,.aiBtns{width:100%}.aiBar{height:30px;margin-bottom:8px}}
   .aiCap p{margin:0;white-space:pre-line;transition:opacity .25s,transform .25s}
   .aiCap p.out{opacity:0;transform:translateY(6px)}
   .aiWrap{position:relative;aspect-ratio:16/9;overflow:hidden}
@@ -251,8 +256,18 @@
   #aiNew,#aiReplay{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fffaf7;border:1px solid var(--line);
     border-radius:999px;padding:8px 16px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
   #aiNew.show,#aiReplay.show{opacity:1;pointer-events:auto}
-  #aiNew{background:#D97757;border-color:#D97757;color:#fff}
-  #aiNew:active{transform:scale(.97)}
+  /* glass request button, top-right of the stage; shown from the sorting scene until 5 s before the end */
+  #aiNew{font-size:13px;padding:7px 14px 7px 12px;color:#2f3a4f;
+    background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));
+    -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 6px 20px rgba(120,70,40,.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(217,119,87,.12);
+    transform:translateY(-6px);transition:opacity .45s,transform .45s cubic-bezier(.3,1.4,.5,1),background .2s}
+  #aiNew.show{transform:none}
+  #aiNew:hover{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.35))}
+  #aiNew:active{transform:scale(.96)}
+  #aiNew:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#D97757;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(217,119,87,.18)}
+  @media (max-width:700px){#aiNew{font-size:12px;padding:5px 10px 5px 9px}#aiNew:before{width:6px;height:6px;margin-right:5px}}
   .it.born:after{content:"";position:absolute;inset:-8px;border-radius:14px;border:3px solid var(--lc);animation:born .8s ease-out forwards;pointer-events:none}
   @keyframes born{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
   .it .nw{white-space:nowrap;position:absolute;left:50%;top:-22px;translate:-50% 0;font:800 12px/1 ui-monospace,Menlo,monospace;color:#fff;background:#2f3a4f;border-radius:6px;padding:3px 6px;transition:opacity .3s}
@@ -294,6 +309,7 @@
 <!-- ================= ABOUT ================= -->
 <section class="block edge" id="about">
   <div class="aiCap" aria-live="polite"><p id="aiCap"></p></div>
+  <div class="aiBar"><button id="aiNew" type="button">새 업무 요청 ＋</button></div>
   <div class="aiWrap">
     <div id="aiStage" role="img" aria-label="수많은 정보가 뒤죽박죽 흩어진 가운데, 문인호 캐릭터가 고민 끝에 노트북에서 Claude를 불러내 서비스 흐름을 설명하고, Claude가 정보를 분류해 내보내며 확인하고, 오류는 함께 고치고, 계속 들어오는 정보 속에서 새로운 종류를 발견해 새 흐름을 추가한 뒤, 다시 Claude와 처리 속도를 높여 정보가 빠르게 쌓이는 모습">
       <div class="ai-floor"></div>
@@ -337,15 +353,15 @@
       <div class="ai-me" data-pose="idle"><span class="mark"></span><div class="fig"><img src="ro.png" alt="" data-p="idle"><img src="ro2.png" alt="" data-p="think"><img src="ro3.png" alt="" data-p="ok"><img src="ro4.png" alt="" data-p="back"><img src="ro7.png" alt="" data-p="back2"><img src="ro5.png" alt="" data-p="pointL"><img src="ro6.png" alt="" data-p="point"><img src="ro8.png" alt="" data-p="sit"></div></div>
     </div>
   </div>
-  <div class="aiBtns"><button id="aiNew" type="button">새로운 작업 요청 ＋</button><button id="aiReplay" type="button">다시 보기 ↺</button></div>
+  <div class="aiBtns"><button id="aiReplay" type="button">다시 보기 ↺</button></div>
   <div id="aiSrc">소개 모션 문구 (편집 중에만 보여요 · 장면에 맞춰 바뀌고, 마지막 문구는 끝난 뒤 계속 보여요)
-    <div data-k="ai.c1">일은 이어져 있는데, 정보는 흩어져 있습니다.</div>
-    <div data-k="ai.c2">먼저 업무를 이해하고, 문제를 정합니다.</div>
-    <div data-k="ai.c3">방향을 잡고, AI와 함께 구현합니다.</div>
-    <div data-k="ai.c4">실제 업무에 맞는지 확인하고, 고칩니다.</div>
-    <div data-k="ai.c5">반복은 줄이고, 중요한 일에 집중하도록.</div>
-    <div data-k="ai.end">업무를 이해하는 제가,
-AI와 함께 해결합니다.</div>
+    <div data-k="ai.c1">*수많은 정보* 속에서</div>
+    <div data-k="ai.c2">무엇보다 *업무*를 *이해*합니다.</div>
+    <div data-k="ai.c3">*해결 방향*을 잡고</div>
+    <div data-k="ai.c4">이슈가 발생하면 *대응*합니다.</div>
+    <div data-k="ai.c5">*개선*하고 *적용*합니다.</div>
+    <div data-k="ai.end">방향은 *제가* 잡고,
+실행은 *AI와 함께* 합니다.</div>
   </div>
 </section>
 
@@ -725,10 +741,13 @@ onScroll();
  ERR.forEach((o,j)=>{o.err=j;});
  let VW=1280,X=v=>v;
  function fit(){const w=wrap.clientWidth;VW=w<640?900:1280;const f=VW/1280;X=v=>v*f;
-   stage.classList.toggle('narrow',VW<1280);stage.style.width=VW+'px';stage.style.transform=`scale(${w/VW})`;}
+   stage.classList.toggle('narrow',VW<1280);stage.style.width=VW+'px';
+   // phones: room above the lanes for the glass request button
+   const off=0;wrap.style.aspectRatio=off?'auto':'';wrap.style.height=off?(w*.8+off)+'px':'';
+   stage.style.transform=`translateY(${off}px) scale(${w/VW})`;}
  let capIdx=-1;
  function caption(t){let i=0;CAPT.forEach((a,k)=>{if(t>=a)i=k;});if(t>=END)i=5;if(i===capIdx)return;capIdx=i;
-   const text=i===5?src('ai.end'):src(CAPS[i]);capEl.classList.add('out');setTimeout(()=>{capEl.textContent=text;capEl.classList.remove('out');},reduce?0:180);}
+   const text=i===5?src('ai.end'):src(CAPS[i]);capEl.classList.add('out');setTimeout(()=>{capEl.replaceChildren(...text.split('*').map((p,k)=>{if(!(k%2))return document.createTextNode(p);const s=document.createElement('strong');s.textContent=p;return s;}));capEl.classList.remove('out');},reduce?0:180);}
  const V1=.72,V2=.5; // flow speed (px per ms): first wave, then the rejoining ones
  const run=(tau,v)=>tau<=0?0:tau<400?v*tau*tau/800:v*(tau-200);
  function draw(t){caption(t);
@@ -835,18 +854,19 @@ onScroll();
      if(o.done){cnt[o.lane]++;return;}
      const a=lc-o.at;if(a<0){el.style.opacity=0;return;}
      if(!o.shown){o.shown=true;el.classList.add('born');}let y=LY[o.lane],s=1,op=1,q=false;
-     if(a<500){const e=sm(a/500);o.x=40;y-=60*(1-e);s=.6+.4*e;op=e;}
-     else{let nx=o.x+.4*dl;
-       const ahead=front[o.lane].filter(v=>v>o.x-1);if(ahead.length)nx=Math.min(nx,Math.min(...ahead)-70);
+     if(a<500&&!o.auto){const e=sm(a/500);o.x=40;y-=60*(1-e);s=.6+.4*e;op=e;}
+     else{let nx=o.x+o.v*dl;
+       const ahead=o.auto&&o.v>.5?[]:front[o.lane].filter(v=>v>o.x-1);if(ahead.length)nx=Math.min(nx,Math.min(...ahead)-70);
        if(o.nk){const stop=GX-60;if(o.arr==null&&nx>=stop)o.arr=lc;
          if(o.arr!=null&&lc<o.arr+1700){nx=Math.min(nx,stop);y+=Math.sin(lc/90)*2;}}
        o.x=Math.max(o.x,nx);}
      if(o.nk&&o.arr!=null){const r=lc-o.arr;q=r<1400;if(!q&&born[o.lane]==null)born[o.lane]=o.arr+1400;if(r<1700)react={r};}
      else if(o.nk)q=true;
      const x=o.x;front[o.lane].push(x);
-     if(x>GX+4&&o.hopAt==null)o.hopAt=lc;if(o.hopAt!=null)hopC+=hop(lc,o.hopAt,320,22);
+     if(x>GX+4&&o.hopAt==null&&!o.auto)o.hopAt=lc;if(o.hopAt!=null)hopC+=hop(lc,o.hopAt,320,22);
      el.classList.toggle('q',q);el.classList.toggle('sorted',!q);
      const into=cl01((x-(TX-60))/50);if(into>0){op=1-into;s*=1-.5*into;}
+     if(o.auto)op*=cl01((x+40)/60);
      if(into>=1){o.done=true;cnt[o.lane]++;el.style.opacity=0;return;}
      busy=true;
      el.classList.toggle('ok',x>GX+4);el.querySelector('b').textContent=q?'?':'✓';el.querySelector('.nw').style.opacity=x>GX+4?0:1;pos(el,x,y,s,0,op);});
@@ -861,7 +881,7 @@ onScroll();
    piles.forEach((p,i)=>{const w=Math.min(TX-48-GX,cnt[i]*3.2);p.style.width=w+'px';pos(p,TX-34-w,LY[i],1,0,w>0&&(i<5?(i<4||t>=23600):born[i]!=null)?1:0);});
    tallies.forEach((el,i)=>{const f=i<5?sm(seg(t,i<4?10800+i*90:23700,400)):born[i]==null?0:sm((lc-born[i])/400);pos(el,TX,LY[i],.6+.4*f,0,f);const b=el.firstChild,v=String(cnt[i]);
      if(b.textContent!==v){b.textContent=v;el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),140);}});
-   replay.classList.toggle('show',t>=END+300&&!reduce);newBtn.classList.toggle('show',t>=11000);}
+   replay.classList.toggle('show',t>=END+300&&!reduce);newBtn.classList.toggle('show',t>=11000&&t<END-5000);}
  let t=0,last=0,vis=false,raf=0;
  // live clock for the button: keeps running only while added requests are moving
  let lc=0,lraf=0,llast=0;const extras=[];
@@ -880,26 +900,33 @@ onScroll();
  // requests pressed while the story is busy with its own new kind wait, then come out in order.
  // the first one then becomes the second new kind (pink) — with the story's purple one that is the limit of two
  let newCap=7;const held=[],BUSY=[20800,24200],btnLabel=newBtn.textContent;
- function spawn(no,nk,delay){nk=nk&&lanes.length<newCap;
-   const lane=nk?addLane():Math.floor(Math.random()*(t>=23600?5:4)),el=document.createElement('div');
+ // lanes that exist right now: the four first ones, purple once the story has opened it, and any new kind already set up
+ const openLanes=()=>lanes.map((_,i)=>i).filter(i=>i<4||(i===4&&t>=23600)||(i>=5&&born[i]!=null));
+ function spawn(no,nk,delay,auto){nk=nk&&lanes.length<newCap;
+   const pool=openLanes(),lane=auto?auto.lane:nk?addLane():pool[Math.floor(Math.random()*pool.length)],el=document.createElement('div');
    el.className='it'+(nk?'':' sorted');el.style.setProperty('--lc',C[lane]);el.style.opacity=0;
-   const ic=nk?NEWK[lane-5][1]:lane===4?VID:ICON[lane*2+Math.floor(Math.random()*2)][1];
-   el.innerHTML=`<svg viewBox="0 0 24 24">${ic}</svg><b>✓</b><span class="nw">REQ-${String(no).padStart(3,"0")}</span>`;
-   box.appendChild(el);const o={lane,el,at:lc+delay,nk,x:40};extras.push(o);
+   const ic=lane>=5?NEWK[lane-5][1]:lane===4?VID:ICON[lane*2+Math.floor(Math.random()*2)][1];
+   el.innerHTML=`<svg viewBox="0 0 24 24">${ic}</svg><b>✓</b><span class="nw"${auto?' hidden':''}>REQ-${String(no).padStart(3,"0")}</span>`;
+   box.appendChild(el);const o={lane,el,at:lc+delay,nk,x:auto?-40:40,v:auto?auto.v:.4,auto:!!auto};extras.push(o);
    if(reduce){o.done=true;if(nk)born[lane]=lc-1e6;draw(Math.min(t,END+400));return;}
    if(!raf&&!lraf){llast=0;lraf=requestAnimationFrame(live);}}
+ // once a new kind has its lane, more of that kind keeps arriving with the rest of the inflow (faster once the speed-up kicks in)
+ const nextAuto=[];
+ function autoFeed(){if(t>=30100)return;for(let i=5;i<lanes.length;i++){if(born[i]==null||lc<born[i]+1500)continue;
+   if(nextAuto[i]==null)nextAuto[i]=born[i]+1500;
+   while(lc>=nextAuto[i]){const fast=t>=27900;spawn(0,false,0,{lane:i,v:fast?1.05:.4});nextAuto[i]+=fast?260:1300;}}}
  function flush(){if(!held.length||t<BUSY[1])return;held.splice(0).forEach(([n,k],i)=>spawn(n,k,i*350));newBtn.textContent=btnLabel;}
  newBtn.addEventListener('click',()=>{reqNo++;const nk=reqNo===1||(reqNo-1)%5===0; // 1st request, then every 5 more (6th), two new kinds at most
    const storyBusy=!reduce&&t>=BUSY[0]&&t<BUSY[1];
    if(storyBusy||held.length){if(nk&&reqNo===1)newCap=6;held.push([reqNo,nk]);newBtn.textContent=`${btnLabel} · 대기 ${held.length}`;return;}
    spawn(reqNo,nk,0);});
- function frame(now){raf=0;if(!vis)return;const dt=last?Math.min(50,now-last):16;last=now;t+=dt;lc+=dt;draw(Math.min(t,END+400));flush();
+ function frame(now){raf=0;if(!vis)return;const dt=last?Math.min(50,now-last):16;last=now;t+=dt;lc+=dt;draw(Math.min(t,END+400));flush();autoFeed();
    if(t<END+400)raf=requestAnimationFrame(frame);else if(moving()&&!lraf){llast=0;lraf=requestAnimationFrame(live);}}
  const play=()=>{if(!raf&&vis&&t<END+400){last=0;raf=requestAnimationFrame(frame);}};
  fit();addEventListener('resize',()=>{fit();draw(Math.min(t,END+400));});
  if(reduce){t=END+400;draw(t);}
  else{draw(0);new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)play();},{threshold:.4}).observe(wrap);}
- replay.addEventListener('click',()=>{extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;newBtn.textContent=btnLabel;
+ replay.addEventListener('click',()=>{extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;nextAuto.length=0;newBtn.textContent=btnLabel;
    while(lanes.length>5){lanes.pop().remove();piles.pop().remove();tallies.pop().remove();LY.pop();}born.length=0;C.length=5;t=0;capIdx=-1;draw(0);play();});
  // text edited in edit mode → caption follows
  document.querySelectorAll('#aiSrc [data-k]').forEach(e=>e.addEventListener('input',()=>{capIdx=-1;draw(Math.min(t,END+400));}));}
