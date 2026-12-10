@@ -119,7 +119,6 @@
 
 
   section.block{padding:120px clamp(24px,6vw,96px);max-width:1280px;margin:0 auto}
-  .label{font-size:14px;letter-spacing:.1em;color:var(--accent);font-weight:600;margin-bottom:14px}
   h2{font-size:clamp(28px,3.2vw,44px);line-height:1.3;margin:0 0 40px;letter-spacing:-.02em}
   /* the whole service chapter fits one screen: wide row, each card shows its preview large on the left
      (bottom padding leaves room for the slanted top edge of SKILLS, which overlaps this section) */
@@ -224,7 +223,6 @@
   #skills{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%2080'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2080%20L1440%200%20L1440%2080Z'%2F%3E%3C%2Fsvg%3E")} #contact{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%2080'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%200%20L1440%2080%20L0%2080Z'%2F%3E%3C%2Fsvg%3E")}
   /* WORK: revealed by a growing circle (radius set by script) */
   /* dark sections */
-  #work .label,#skills .label,#contact .label{color:#d9a441}
   #work h2,#skills,#contact{color:#f1e6de}
   #work h2 span{color:#9ea8ba!important}
   #termSrcWrap{color:#8d96a6}
@@ -718,7 +716,6 @@
 
 <!-- ================= SKILLS ================= -->
 <section class="block edge" id="skills">
-  <div class="label" data-k="skills.label">SKILLS</div>
   <h2 data-k="skills.title">다루는 기술</h2>
   <div class="skills">
     <div class="k" data-k="s1k">Backend</div><div data-k="s1v">Java · Spring Boot · MyBatis · Node.js · Kafka · Redis</div>
@@ -733,7 +730,6 @@
 
 <!-- ================= CONTACT ================= -->
 <section class="block edge" id="contact">
-  <div class="label" data-k="contact.label">CONTACT</div>
   <p class="big" data-k="contact.big">"왜"부터 함께 고민할
 개발자가 필요하다면.</p>
   <div class="links">
