@@ -212,23 +212,17 @@
   .cvP{flex:0 0 100vw;height:100%;box-sizing:border-box;background:var(--pc);color:var(--pf);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
     align-content:center;gap:clamp(24px,5vw,90px);padding:clamp(70px,10svh,120px) clamp(24px,7vw,130px)}
   .cvIntro{display:flex;flex-direction:column;justify-content:center}
-  .cvIntro h2{position:relative;align-self:flex-start;font-size:clamp(48px,7.5vw,120px);line-height:1.05;letter-spacing:-.035em;margin:0 0 clamp(36px,5svh,56px);padding-bottom:.32em}
-  /* two wavy marker strokes in different colours, drawn in quick succession */
-  .cvW{position:absolute;left:-.02em;overflow:visible;fill:none;stroke-linecap:round}
-  .cvW path{stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
-  .cvW1{bottom:.08em;width:102%;height:.16em}.cvW1 path{stroke:var(--pa);stroke-width:clamp(5px,.55vw,9px);transition:stroke-dashoffset .38s cubic-bezier(.6,0,.3,1) .15s}
-  .cvW2{bottom:-.12em;width:70%;height:.18em}.cvW2 path{stroke:#ff5fb0;stroke-width:clamp(5px,.55vw,9px);transition:stroke-dashoffset .32s cubic-bezier(.6,0,.3,1) .42s}
-  .cvIntro.on .cvW path{stroke-dashoffset:0}
+  .cvIntro h2{position:relative;align-self:flex-start;font-size:clamp(48px,7.5vw,120px);line-height:1.05;letter-spacing:-.035em;margin:0 0 clamp(36px,5svh,56px);padding-bottom:0}
   .cvLead{font-size:clamp(18px,1.7vw,26px);font-weight:600;line-height:1.5;opacity:.9;margin:0 0 clamp(14px,2svh,24px)}.cvLead i{font-style:normal;opacity:.4;margin:0 .45em}
   .cvCos{display:flex;align-items:stretch;gap:clamp(24px,3.5vw,56px);margin:0}
   .cvCos>div+div{padding-left:clamp(24px,3.5vw,56px);border-left:2px solid color-mix(in srgb,var(--pf) 40%,transparent)}   /* one divider between the two companies */
   .cvCos dt{font-size:clamp(14px,1.1vw,17px);opacity:.7}.cvCos dd{margin:6px 0 0;font-size:clamp(22px,2.1vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--pa)}
   /* "도장 쾅!": a square seal (인/증) slams onto the end of the title after the underlines */
-  .cvStamp{position:absolute;z-index:2;right:-3.9em;top:-2.5em;width:5.4em;height:5.4em;font-size:clamp(20px,2.2vw,34px);opacity:0;transform:scale(2.6) rotate(-24deg)}
+  .cvStamp{position:absolute;z-index:2;right:-5.9em;top:-3.1em;width:6.4em;height:6.4em;font-size:clamp(20px,2.2vw,34px);opacity:0;transform:scale(2.6) rotate(-24deg)}
   .cvStamp svg{display:block;width:100%;height:100%;overflow:visible}
-  .cvIntro.on .cvStamp{animation:cvSlam .42s cubic-bezier(.5,0,.75,0) .75s forwards}
-  @keyframes cvSlam{0%{opacity:0;transform:scale(2.6) rotate(-24deg)}70%{opacity:1;transform:scale(.92) rotate(-8deg)}85%{transform:scale(1.04) rotate(-9deg)}100%{opacity:.92;transform:scale(1) rotate(-8deg)}}
-  .cvIntro.on h2{animation:cvShake .3s linear 1.06s}
+  .cvIntro.on .cvStamp{animation:cvSlam .42s cubic-bezier(.5,0,.75,0) .4s forwards}
+  @keyframes cvSlam{0%{opacity:0;transform:scale(2.6) rotate(-18deg)}70%{opacity:1;transform:scale(.92) rotate(2deg)}85%{transform:scale(1.04) rotate(1deg)}100%{opacity:.95;transform:scale(1) rotate(0deg)}}
+  .cvIntro.on h2{animation:cvShake .3s linear .71s}
   @keyframes cvShake{20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(1px,-1px)}}
   .cvNo{position:absolute;right:-.06em;bottom:-.2em;font-size:clamp(220px,34vw,520px);font-weight:900;line-height:1;letter-spacing:-.06em;color:transparent;
     -webkit-text-stroke:3px var(--pa);opacity:.55;pointer-events:none;transform:translateY(30%) rotate(-6deg);transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .4s}
@@ -248,7 +242,7 @@
   .cvP.on .cvRow:nth-child(4){transition-delay:.34s}.cvP.on .cvRow:nth-child(5){transition-delay:.40s}.cvP.on .cvRow:nth-child(6){transition-delay:.46s}
   .cvP.on .cvNo{transform:none;opacity:.6}
   @media (max-width:800px){.cvP{grid-template-columns:1fr;align-content:center;gap:22px}.cvRow{grid-template-columns:48px 1fr;padding:9px 0}}
-  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvNo{transition:none!important}.cvIntro.on .cvStamp{animation:none;opacity:.92;transform:rotate(-8deg)}.cvW path{transition:none!important}.cvIntro.on h2{animation:none}}
+  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvNo{transition:none!important}.cvIntro.on .cvStamp{animation:none;opacity:.95;transform:none}.cvIntro.on h2{animation:none}}
   /* ===== ABOUT: 17-second story — a pile of information → think → Claude → sort & send out → errors come back → fixed, out again ===== */
   #about{position:relative}
   /* chapter 2 fills exactly one screen (nothing else visible) and the page snaps to it when you scroll close */
@@ -462,20 +456,26 @@
       <article class="cvP cvIntro" style="--pc:#14183a;--pf:#fff8f0;--pa:#ffd23f">
         <p class="cvLead" data-k="career.lead">SK 프로젝트 <i>|</i> 다이어트 서비스 <i>|</i> 한국은행 디지털화폐까지</p>
         <h2><span data-k="career.title">경력 11년 2개월</span>
-          <svg class="cvW cvW1" viewBox="0 0 880 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 1, 70 17, 110 9 S 180 1, 220 9 S 290 17, 330 9 S 400 1, 440 9 S 510 17, 550 9 S 620 1, 660 9 S 730 17, 770 9 S 840 1, 878 8" pathLength="1"/></svg>
-          <svg class="cvW cvW2" viewBox="0 0 590 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 35 3, 60 17, 95 10 S 160 3, 195 10 S 255 17, 290 10 S 355 3, 390 10 S 450 17, 485 10 S 550 3, 588 9" pathLength="1"/></svg>
-          <b class="cvStamp" aria-hidden="true"><svg viewBox="0 0 200 200">
-            <defs><filter id="cvInk" x="-5%" y="-5%" width="110%" height="110%">
-              <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
-              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4.5 0 0 0 -1.15" result="holes"/>
+          <b class="cvStamp" aria-hidden="true"><svg viewBox="0 0 240 240">
+            <defs><filter id="cvInk" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="fine"/>
+              <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7" result="blot"/>
+              <feComposite in="fine" in2="blot" operator="arithmetic" k2="1" k3=".9" result="mix"/>
+              <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -2.1" result="holes"/>
               <feComposite in="SourceGraphic" in2="holes" operator="in" result="worn"/>
-              <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="9" result="wob"/>
-              <feDisplacementMap in="worn" in2="wob" scale="5"/></filter>
-              <mask id="cvBand"><rect width="200" height="200" fill="#fff"/><rect x="2" y="66" width="196" height="68" fill="#000"/></mask></defs>
-            <g filter="url(#cvInk)" fill="none" stroke="#ff4d4d">
-              <g mask="url(#cvBand)"><circle cx="100" cy="100" r="89" stroke-width="10"/><circle cx="100" cy="100" r="74" stroke-width="4"/></g>
-              <rect x="6" y="70" width="188" height="60" rx="3" stroke-width="9"/>
-              <text x="104" y="117" text-anchor="middle" fill="#ff4d4d" stroke="#ff4d4d" stroke-width="3" stroke-linejoin="round" font-family="inherit" font-size="48" font-weight="900" letter-spacing="24">인증</text>
+              <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="wob"/>
+              <feDisplacementMap in="worn" in2="wob" scale="6"/></filter>
+              <mask id="cvBand"><rect width="240" height="240" fill="#fff"/><rect x="-10" y="86" width="260" height="70" fill="#000" transform="rotate(-16 120 120)"/></mask></defs>
+            <g filter="url(#cvInk)" fill="none" stroke="#ff3d3d" stroke-linecap="round">
+              <g mask="url(#cvBand)">
+                <!-- brush rings, broken and uneven like a hand-pressed stamp -->
+                <circle cx="120" cy="118" r="98" stroke-width="13" stroke-dasharray="120 14 70 22 160 18 90 30 60" transform="rotate(-70 120 118)"/>
+                <circle cx="122" cy="120" r="80" stroke-width="6" stroke-dasharray="80 26 50 40 110 20 70" transform="rotate(20 122 120)"/>
+              </g>
+              <g transform="rotate(-16 120 120)">
+                <rect x="4" y="92" width="232" height="58" stroke-width="10"/>
+                <text x="120" y="135" text-anchor="middle" fill="#ff3d3d" stroke="#ff3d3d" stroke-width="1.5" stroke-linejoin="round" font-family="Rockwell,'Arial Black',Georgia,serif" font-size="38" font-weight="900" textLength="200" lengthAdjust="spacingAndGlyphs">CERTIFIED</text>
+              </g>
             </g></svg></b></h2>
         <dl class="cvCos"><div><dt>2026.08 ~ 현재</dt><dd data-k="c1.co">(주)아톤 · 프리랜서</dd></div><div><dt>2015.11 ~ 2026.07</dt><dd data-k="c2.co">(주)오픈잇 · 과장</dd></div></dl>
       </article>
