@@ -228,7 +228,7 @@
   .aiCap{min-height:2.7em;margin:0 0 16px;text-align:center;font-size:var(--cap);font-weight:500;line-height:1.35;letter-spacing:-.025em;color:rgba(47,58,79,.6)}
   .aiCap strong{font-weight:800;color:var(--ink)}
   /* stage and button bar share one centred width that keeps caption + scene inside one screen */
-  .aiBar,.aiWrap{width:min(100%,calc((100svh - var(--pt) - var(--pb) - 2.7*var(--cap) - 70px)*16/9));margin-inline:auto}
+  .aiBar,.aiWrap{width:calc(.9*min(100%,calc((100svh - var(--pt) - var(--pb) - 2.7*var(--cap) - 70px)*16/9)));margin-inline:auto} /* 90% of the largest size that fits */
   .aiBar{display:flex;justify-content:flex-end;height:38px;margin-bottom:14px}
   @media (max-width:700px){.aiBar,.aiWrap{width:100%}.aiBar{height:30px;margin-bottom:8px}}
   .aiCap p{margin:0;white-space:pre-line;transition:opacity .25s,transform .25s}
