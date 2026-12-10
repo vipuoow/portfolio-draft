@@ -322,10 +322,10 @@
   #aiNew{position:relative;z-index:5}
   #aiNew.show:not(.used){animation:aiCall 1.6s ease-out infinite}
   @keyframes aiCall{0%{box-shadow:0 6px 20px rgba(120,70,40,.12),0 0 0 0 rgba(217,119,87,.55)}70%,100%{box-shadow:0 6px 20px rgba(120,70,40,.12),0 0 0 14px rgba(217,119,87,0)}}
-  #aiNew:after{content:"직접 눌러 보세요 ☝";position:absolute;right:6px;top:calc(100% + 10px);white-space:nowrap;font-size:12px;font-weight:700;color:#fff;
-    background:#D97757;border-radius:8px;padding:5px 9px;pointer-events:none;opacity:0;transition:opacity .3s}
+  #aiNew:after{content:"직접 눌러 보세요 👇";position:absolute;left:50%;bottom:calc(100% + 6px);translate:-50% 0;white-space:nowrap;font-size:13px;font-weight:700;color:#D97757;
+    pointer-events:none;opacity:0;transition:opacity .3s}
   #aiNew.show:not(.used):after{opacity:1;animation:aiBob 1.2s ease-in-out infinite}
-  @keyframes aiBob{50%{transform:translateY(-5px)}}
+  @keyframes aiBob{50%{transform:translateY(4px)}}
   @media (prefers-reduced-motion:reduce){#aiNew.show:not(.used),#aiNew.show:not(.used):after{animation:none}}
   @media (max-width:700px){#aiNew{font-size:12px;padding:5px 10px 5px 9px}#aiNew:before{width:6px;height:6px;margin-right:5px}}
   .it.born:after{content:"";position:absolute;inset:-8px;border-radius:14px;border:3px solid var(--lc);animation:born .8s ease-out forwards;pointer-events:none}
