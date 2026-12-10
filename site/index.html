@@ -218,6 +218,23 @@
   #contact{text-align:left}
   #contact .big{font-size:clamp(30px,4vw,56px);font-weight:700;line-height:1.3;margin:0 0 30px;letter-spacing:-.02em}
   #contact .links{font-size:20px;display:grid;gap:8px}
+  /* the closing line fills letter by letter while scrolling, like the first screen; "왜" lights gold first,
+     and once it is full the mail address rises in. Clicking the address copies it. */
+  #contact .bigFill{display:none}
+  #contact.fx .bigFill{display:block}
+  #contact.fx .big[data-k]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+  body.editing #contact.fx .bigFill{display:none}
+  body.editing #contact.fx .big[data-k]{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:pre-line;margin:0 0 30px}
+  #contact .bigFill .c{color:rgba(241,230,222,.16)}
+  #contact .bigFill .why{display:inline-block;color:rgba(217,164,65,.25);transition:color .5s,text-shadow .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+  #contact.whyOn .bigFill .why{color:#d9a441;text-shadow:0 0 18px rgba(217,164,65,.65),0 0 46px rgba(217,164,65,.3);transform:scale(1.12)}
+  #contact.whyOn.full .bigFill .why{text-shadow:0 0 12px rgba(217,164,65,.35);transform:none}
+  #contact.fx .links{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+  #contact.fx.full .links,body.editing #contact.fx .links{opacity:1;transform:none}
+  #contact .links a{position:relative;cursor:copy}
+  .copied{position:absolute;left:calc(100% + 14px);top:50%;translate:0 -50%;white-space:nowrap;font-size:14px;font-weight:600;color:#1c222e;background:#d9a441;
+    border-radius:999px;padding:4px 12px;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+  .copied.on{opacity:1;transform:none}
   footer{padding:40px clamp(24px,6vw,96px);font-size:13px;color:var(--sub)}
   @media (max-width:860px){.cards{grid-template-columns:1fr}.skills{grid-template-columns:1fr;gap:8px}.skK{margin-top:8px}#headline{width:88vw}}
   /* ===== monitor output screen (below CONTACT) ===== */
@@ -1027,6 +1044,37 @@ onScroll();
     {shown=true;work.classList.add('gOn');timer=setTimeout(()=>work.classList.add('gOpen'),1100);}
     else if(!e.isIntersecting&&shown){shown=false;clearTimeout(timer);work.classList.remove('gOn','gOpen');}
   },{threshold:Array.from({length:21},(_,i)=>i/20)}).observe(work);}}
+// ================= CONTACT: the closing line fills like the first screen, then the mail address (click = copy) =================
+{const sec=document.getElementById('contact'),src=sec.querySelector('.big'),mail=sec.querySelector('.links a');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce){
+  const fill=document.createElement('p');fill.className='big bigFill';fill.setAttribute('aria-hidden','true');src.after(fill);
+  let cs=[];
+  function build(){fill.textContent='';const txt=src.innerText.trim();let whyDone=false;
+    [...txt].forEach((ch,i)=>{if(ch==='\n'){fill.append(document.createElement('br'));return;}
+      const sp=document.createElement('span');sp.textContent=ch;
+      sp.className=(!whyDone&&ch==='왜')?'c why':'c';if(ch==='왜')whyDone=true;fill.append(sp);});
+    cs=[...fill.querySelectorAll('.c')];}
+  build();sec.classList.add('fx');
+  const EMPTY=.16,LAST_W=4;let raf=0;
+  function draw(){raf=0;const vh=innerHeight,r=fill.getBoundingClientRect();
+    // starts when the line's top is at 85% of the screen, full when it reaches 35%
+    const F=Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.5)));
+    sec.classList.toggle('whyOn',F>0);sec.classList.toggle('full',F>=1);
+    let last=cs.length-1;while(last>0&&!cs[last].textContent.trim())last--;
+    const W=last+LAST_W;let acc=0;
+    cs.forEach((c,i)=>{if(c.classList.contains('why')){acc+=1;return;}
+      const w=i===last?LAST_W:(i>last?0:1);const f=w?Math.max(0,Math.min(1,(F*W-acc)/w)):1;acc+=w;
+      c.style.color=`rgba(241,230,222,${(EMPTY+(1-EMPTY)*f).toFixed(3)})`;});}
+  const go=()=>{if(!raf)raf=requestAnimationFrame(draw);};
+  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);draw();
+  src.addEventListener('input',()=>{build();draw();});}
+ // the mail address copies itself; the mail app only opens if copying is not possible
+ const tip=document.createElement('span');tip.className='copied';tip.textContent='복사됐어요 ✓';tip.setAttribute('role','status');mail.append(tip);
+ let tt=0;
+ mail.addEventListener('click',e=>{if(document.body.classList.contains('editing')||!navigator.clipboard)return;
+   e.preventDefault();const addr=mail.firstChild.textContent.trim();
+   navigator.clipboard.writeText(addr).then(()=>{tip.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1800);},()=>{location.href='mailto:'+addr;});});}
 // ================= SKILLS: tech ↔ career =================
 {const wrap=document.querySelector('.skWrap');if(wrap){
  const projs=[...wrap.querySelectorAll('.skP')],techs=[...wrap.querySelectorAll('.skT')];
