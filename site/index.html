@@ -224,8 +224,6 @@
   @keyframes cvSlam{0%{opacity:0;transform:scale(2.6) rotate(-18deg)}70%{opacity:1;transform:scale(.92) rotate(2deg)}85%{transform:scale(1.04) rotate(1deg)}100%{opacity:.95;transform:scale(1) rotate(0deg)}}
   .cvIntro.on h2{animation:cvShake .3s linear .71s}
   @keyframes cvShake{20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(1px,-1px)}}
-  .cvNo{position:absolute;right:-.06em;bottom:-.2em;font-size:clamp(220px,34vw,520px);font-weight:900;line-height:1;letter-spacing:-.06em;color:transparent;
-    -webkit-text-stroke:3px var(--pa);opacity:.55;pointer-events:none;transform:translateY(30%) rotate(-6deg);transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .4s}
   .cvHead,.cvMeta{position:relative}
   .cvHead h3{font-size:clamp(40px,5.6vw,92px);line-height:1.04;letter-spacing:-.035em;margin:0 0 18px;word-break:keep-all}
   .cvHead p{display:inline-block;font-size:clamp(15px,1.4vw,20px);font-weight:700;margin:0;padding:6px 12px;border-radius:6px;background:var(--pf);color:var(--pc)}
@@ -265,7 +263,6 @@
   .cvJuvis.on .cvCurve .flow{animation:cvFlow 4.2s linear infinite;animation-delay:calc(1.4s + var(--d))}
   @keyframes cvFlow{0%{stroke-dashoffset:1;opacity:0}12%{opacity:.85}80%{opacity:.85}100%{stroke-dashoffset:0;opacity:0}}
   .cvJuvis>*:not(.cvCurve){position:relative}
-  .cvJuvis>.cvNo{position:absolute}
   /* SKT: SK red sweeping into SK orange, like the butterfly logo */
   .cvSk{background:linear-gradient(125deg,#ea002c 0%,#ea002c 52%,#f15a22 78%,#f47725 100%)}
   .cvSk .cvRow dt{color:#ffd2b0}
@@ -293,7 +290,7 @@
   /* 법무부 (location monitoring): a control-room screen behind — map grid, streets, a no-go zone, radar sweep, a tracked route with a moving signal */
   .cvHud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
     -webkit-mask:linear-gradient(90deg,#000 0 42%,transparent 58%);mask:linear-gradient(90deg,#000 0 42%,transparent 58%)}   /* the control screen fades out before the text column */
-  .cvMoj>*:not(.cvHud):not(.cvNo){position:relative}
+  .cvMoj>*:not(.cvHud){position:relative}
   .cvHud .road path{fill:none;stroke:#0b2a5b;stroke-opacity:.05;stroke-width:14;stroke-linecap:round}
   .cvHud .fence{fill:rgba(198,12,48,.05);stroke:#c60c30;stroke-opacity:.5;stroke-width:2;stroke-dasharray:8 7;animation:hudDash 1.2s linear infinite}
   .cvHud .radar circle,.cvHud .radar path{fill:none;stroke:#0b2a5b;stroke-opacity:.14;stroke-width:1.5;stroke-dasharray:3 6}
@@ -305,7 +302,6 @@
   .cvHud .hudTxt{font:600 13px ui-monospace,Consolas,monospace;letter-spacing:.14em;fill:#c60c30;fill-opacity:.7}
   .cvHud .hudTxt.big{fill:#0b2a5b;fill-opacity:.6;font-size:15px}
   @keyframes hudDash{to{stroke-dashoffset:-15}}
-  .cvMoj.on .cvNo{opacity:.22}   /* the big number stays quiet behind the table */
   @media (prefers-reduced-motion:reduce){.cvHud .sweep,.cvHud .head{display:none}.cvHud .fence{animation:none}}
   /* a logo straight on the panel: no glass, no plate */
   .cvBare .cvGlass{padding:0;background:none;border:0;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
@@ -319,7 +315,7 @@
   .cvRoam{background:linear-gradient(170deg,#f47725 0%,#f15a22 30%,#ea002c 75%,#c4001f 100%)}
   .cvRoam .cvRow dt{color:#ffd2b0}
   .cvSky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .cvRoam>*:not(.cvSky):not(.cvNo){position:relative}
+  .cvRoam>*:not(.cvSky){position:relative}
   .cvSky .cl{fill:#fff;opacity:.16}
   .cvSky .clouds{animation:skyDrift 26s linear infinite}
   @keyframes skyDrift{from{transform:translateX(0)}to{transform:translateX(-160px)}}
@@ -338,9 +334,8 @@
   .cvP.on .cvHead p{transition-delay:.12s}.cvP.on .cvLead{transition-delay:.45s}.cvP.on .cvCos{transition-delay:.55s}
   .cvP.on .cvRow:nth-child(1){transition-delay:.16s}.cvP.on .cvRow:nth-child(2){transition-delay:.22s}.cvP.on .cvRow:nth-child(3){transition-delay:.28s}
   .cvP.on .cvRow:nth-child(4){transition-delay:.34s}.cvP.on .cvRow:nth-child(5){transition-delay:.40s}.cvP.on .cvRow:nth-child(6){transition-delay:.46s}
-  .cvP.on .cvNo{transform:none;opacity:.6}
   @media (max-width:800px){.cvP{grid-template-columns:1fr;align-content:center;gap:22px}.cvRow{grid-template-columns:48px 1fr;padding:9px 0}}
-  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvNo,.cvCurve path{transition:none!important}.cvCurve .flow{animation:none!important}.cvIntro.on .cvStamp{animation:none;opacity:.95;transform:none}.cvIntro.on h2{animation:none}}
+  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvCurve path{transition:none!important}.cvCurve .flow{animation:none!important}.cvIntro.on .cvStamp{animation:none;opacity:.95;transform:none}.cvIntro.on h2{animation:none}}
   /* ===== ABOUT: 17-second story — a pile of information → think → Claude → sort & send out → errors come back → fixed, out again ===== */
   #about{position:relative}
   /* chapter 2 fills exactly one screen (nothing else visible) and the page snaps to it when you scroll close */
@@ -570,7 +565,6 @@
         <dl class="cvCos"><div><dt>2026.08 ~ 현재</dt><dd data-k="c1.co">(주)아톤 · 프리랜서</dd></div><div><dt>2015.11 ~ 2026.07</dt><dd data-k="c2.co">(주)오픈잇 · 과장</dd></div></dl>
       </article>
       <article class="cvP" style="--pc:#ffd23f;--pf:#14183a;--pa:#e63946">
-        <div class="cvNo" aria-hidden="true">01</div>
         <figure class="cvShot" style="--ar:1.78"><div class="cvGlass"><img src="shots/hangang.webp" alt="한국은행 디지털화폐 테스트 프로젝트 한강 소개 이미지" loading="lazy" width="960" height="540"></div><figcaption>출처: 한국은행(<a href="https://www.bok.or.kr" target="_blank" rel="noopener">www.bok.or.kr</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k1.t">프로젝트 한강</h3><p data-k="k1.s">국민은행 CBDC 디지털 예금토큰·바우처 플랫폼</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k1.when">2026.08 ~ 현재</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k1.co">(주)아톤 · 프리랜서</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k1.cl">국민은행 DT추진부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k1.duty">CBDC 통화관리, 예금토큰 발행관리, 플랫폼 백엔드·관리자 화면 관리, 소스 관리, 송금·결제 테스트</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k1.res">전기차 충전 보조금 바우처, 한국전력 시설부담금 납부 등 실거래 사업 연계</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k1.tech">Java 17 · Spring Boot 3 · Kafka · Redis · Hyperledger Besu</dd></div></dl></div>
@@ -586,13 +580,11 @@
           <path class="flow t" style="--d:1.4s" pathLength="1" d="M105 -20 C 125 120, 130 210, 185 310 C 225 385, 225 445, 198 505 C 158 595, 72 670, 105 810 C 120 890, 145 950, 155 1020"/>
           <path class="flow t" style="--d:2.1s" pathLength="1" d="M495 -20 C 475 120, 470 210, 415 310 C 375 385, 375 445, 402 505 C 442 595, 528 670, 495 810 C 480 890, 455 950, 445 1020"/>
         </svg>
-        <div class="cvNo" aria-hidden="true">02</div>
         <figure class="cvShot" style="--ar:1.000"><div class="cvGlass"><img src="shots/juvis.webp" alt="JUVIS 로고" loading="lazy" width="1000" height="1000"></div><figcaption>출처: JUVIS(<a href="https://www.juvis.co.kr" target="_blank" rel="noopener">www.juvis.co.kr</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k2.t">JUVIS 다이어트 서비스</h3><p data-k="k2.s">구축부터 앱, 운영까지 · 서비스 책임</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k2.when">2019.01 ~ 2025.12 (구축 → 앱 → 운영)</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k2.co">(주)오픈잇 · 과장</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k2.cl">JUVIS</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k2.duty">구축: API 공통 허브 (전체 서비스 로직 처리)<br>앱: WebView 고객 정보·계약·다이어트 프로그램 관리<br>운영: 정책 수립, 서비스 운영, 고객 계약 관리</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k2.res">기획팀과의 소통 방식을 바꿔 VOC 응답 속도 3배, 고객 이탈률 26% 감소. 사용자 앱 기한 내 출시</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k2.tech">Java · JavaScript · React · SQL</dd></div></dl></div>
       </article>
       <article class="cvP cvSk" style="--pc:#ea002c;--pf:#ffffff;--pa:#ffb27a">
-        <div class="cvNo" aria-hidden="true">03</div>
         <figure class="cvShot" style="--ar:2.500"><div class="cvGlass"><img src="shots/skt-aws.webp" alt="SK텔레콤과 AWS 로고" loading="lazy" width="1000" height="400"></div><figcaption>출처: SK텔레콤(<a href="https://news.sktelecom.com" target="_blank" rel="noopener">news.sktelecom.com</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k5.t">SKT AWS 5G<span class="cvX">X<i class="cvFly" aria-hidden="true"><svg viewBox="0 0 100 90">
             <g class="wl"><path d="M48 44 C 30 40, 13 25, 17 5 C 34 3, 46 21, 48 44 Z" fill="#f47725"/><path d="M48 46 C 30 48, 9 58, 4 81 C 27 85, 45 67, 48 46 Z" fill="#ea002c"/></g>
@@ -601,7 +593,6 @@
       </article>
       <article class="cvP cvSnow" style="--pc:#0b84e3;--pf:#ffffff;--pa:#ffe27a">
         <canvas class="cvFlakes" aria-hidden="true"></canvas>
-        <div class="cvNo" aria-hidden="true">04</div>
         <figure class="cvShot" style="--ar:0.628"><div class="cvGlass"><img src="shots/weatherpong.webp" alt="웨더퐁 앱 첫 화면" loading="lazy" width="628" height="1000"></div><figcaption>출처: SK플래닛 웨더퐁 앱 화면</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k6.t">Weather Planet 웨더퐁</h3><p data-k="k6.s">날씨 데이터 수집·보정, 웹</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k6.when">2018.04 ~ 2019.01</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k6.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k6.cl">SK TechX</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k6.duty">대규모 날씨 데이터 수집·정제</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k6.tech">Java · Node.js · Kafka · Redis</dd></div></dl></div>
@@ -631,7 +622,6 @@
           <circle class="rec" cx="134" cy="68" r="6"><animate attributeName="opacity" values="1;.15;1" dur="1.2s" repeatCount="indefinite"/></circle>
           <text class="hudTxt big" x="150" y="74">LIVE TRACKING</text>
         </svg>
-        <div class="cvNo" aria-hidden="true">05</div>
         <figure class="cvShot cvLogo" style="--ar:0.8"><div class="cvGlass"><img src="shots/moj.webp" alt="법무부 로고" loading="lazy" width="350" height="526"></div><figcaption>출처: 법무부(<a href="https://www.moj.go.kr" target="_blank" rel="noopener">www.moj.go.kr</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k7.t">전자발찌 연구과제</h3><p data-k="k7.s">유지보수</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k7.when">2017.12 ~ 2018.03</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k7.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k7.cl">법무부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k7.duty">위치추적 로직 리팩토링</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k7.res">범위 오차 개선</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k7.tech">Java · JavaScript</dd></div></dl></div>
@@ -655,7 +645,6 @@
               <animateTransform class="shrink" attributeName="transform" type="scale" values=".5;.32;.26" keyTimes="0;.46;1" calcMode="spline" keySplines=".45 0 .6 1;.4 0 .8 1" dur="14s" begin="indefinite" fill="freeze"/></g>
             <animateMotion class="fly" dur="14s" begin="indefinite" fill="freeze" rotate="auto" keyPoints="0;.57;1" keyTimes="0;.46;1" calcMode="spline" keySplines=".45 0 .6 1;.4 0 .8 1"><mpath href="#roamPath"/></animateMotion></g>
         </svg>
-        <div class="cvNo" aria-hidden="true">06</div>
         <figure class="cvShot cvBare" style="--ar:2"><div class="cvGlass"><img src="shots/skt-roaming.webp" alt="SK텔레콤 로고" loading="lazy" width="1000" height="500"></div><figcaption>출처: SK텔레콤(<a href="https://www.sktelecom.com" target="_blank" rel="noopener">www.sktelecom.com</a>)</figcaption></figure>
         <div class="cvSide"><div class="cvHead"><h3 data-k="k8.t">RTS/UCMS 로밍 서비스</h3><p data-k="k8.s">어드민 웹</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k8.when">2017.02 ~ 2017.11</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k8.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k8.cl">SKT</dd></div><div class="cvRow"><dt>시스템</dt><dd data-k="k8.sys"><b>RTS</b> 실시간 로밍 데이터를 확인해 과금 제어 연동<br><b>UCMS</b> 유심 정보로 과금 시스템 간 데이터 일관성 유지</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k8.duty">로밍 요금제 관리 사용자 화면 개발</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k8.tech">Java · JavaScript</dd></div></dl></div>
