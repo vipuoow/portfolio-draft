@@ -285,21 +285,11 @@
   @keyframes cvFlap{50%{transform:scaleX(.18)}}
   @keyframes cvRest{0%,70%,100%{transform:scaleX(1)}80%{transform:scaleX(.35)}90%{transform:scaleX(.9)}}
   @media (prefers-reduced-motion:reduce){.cvSk.on .cvFly{animation:none;opacity:1;transform:rotate(-4deg)}.cvSk.on .cvFly .wl,.cvSk.on .cvFly .wr{animation:none}}
-  /* Weather Pong: a sky-blue panel where snow falls and slowly piles up on the title, the label, the picture and the table */
+  /* Weather Pong: a sky-blue panel where snow keeps falling */
   .cvSnow{background:linear-gradient(180deg,#0a7fdc 0%,#2a9cf0 45%,#7cccff 100%)}
   .cvSnow .cvRow dt{color:#ffe27a}
   .cvSnow .cvRow{border-bottom-color:rgba(255,255,255,.35)}
   .cvFlakes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-  .cvSnow .cvT1{display:inline-block}
-  .cvSnow :is(.cvT1,.cvHead p,.cvShot,.cvMeta){position:relative}
-  .snowcap{position:absolute;left:-.25em;right:-.25em;bottom:100%;height:0;pointer-events:none;z-index:2;
-    background:radial-gradient(ellipse 50% 100% at 50% 100%,#fff 92%,transparent 96%) 0 100%/26px 100% repeat-x,
-               radial-gradient(ellipse 50% 100% at 50% 100%,#fff 92%,transparent 96%) 13px 100%/34px 80% repeat-x;
-    filter:drop-shadow(0 2px 2px rgba(10,80,150,.25));transition:height .3s}
-  .cvHead p .snowcap,.cvMeta .snowcap{left:-4px;right:-4px}
-  .cvShot>.snowcap{left:6px;right:6px}
-  .cvSnow.on .snowcap{height:var(--snow,12px);transition:height 9s cubic-bezier(.3,0,.4,1) 1.2s}
-  .cvSnow.on .cvT1 .snowcap{--snow:.16em}
   /* pop-in when a panel arrives (class .on is set by the script) */
   .cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1)}
   .cvP h3{transform:translateY(40px) scale(.92);transform-origin:0 100%}
@@ -572,7 +562,7 @@
         <canvas class="cvFlakes" aria-hidden="true"></canvas>
         <div class="cvNo" aria-hidden="true">04</div>
         <figure class="cvShot" style="--ar:0.628"><div class="cvGlass"><img src="shots/weatherpong.webp" alt="웨더퐁 앱 첫 화면" loading="lazy" width="628" height="1000"></div><figcaption>출처: SK플래닛 웨더퐁 앱 화면</figcaption></figure>
-        <div class="cvSide"><div class="cvHead"><h3 data-k="k6.t"><span class="cvT1">Weather Planet</span> 웨더퐁</h3><p data-k="k6.s">날씨 데이터 수집·보정, 웹</p></div>
+        <div class="cvSide"><div class="cvHead"><h3 data-k="k6.t">Weather Planet 웨더퐁</h3><p data-k="k6.s">날씨 데이터 수집·보정, 웹</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k6.when">2018.04 ~ 2019.01</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k6.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k6.cl">SK TechX</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k6.duty">대규모 날씨 데이터 수집·정제</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k6.tech">Java · Node.js</dd></div></dl></div>
       </article>
       <article class="cvP" style="--pc:#14183a;--pf:#ffd23f;--pa:#ff5d5d">
@@ -941,9 +931,8 @@ onScroll();
    const pos=k+e,inView=r.top<innerHeight*0.45&&r.bottom>innerHeight*0.55,idx=inView?Math.round(pos):-1;
    if(idx!==cur){cur=idx;ps.forEach((p,i)=>p.classList.toggle('on',i===idx));}}
  const go=()=>{if(!raf)raf=requestAnimationFrame(slide);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);slide();}
-// Weather Pong panel: snow keeps falling while the panel is in front; little snow caps grow on the title, label, picture and table
+// Weather Pong panel: snow keeps falling while the panel is in front
 {const panel=document.querySelector('.cvSnow');if(panel){
- panel.querySelectorAll('.cvT1,.cvHead p,.cvShot,.cvMeta').forEach(el=>{const c=document.createElement('i');c.className='snowcap';c.setAttribute('aria-hidden','true');el.appendChild(c);});
  const cv=panel.querySelector('.cvFlakes'),ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let flakes=[],raf=0,last=0,W=0,H=0,dpr=1;
  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
