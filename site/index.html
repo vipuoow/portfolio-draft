@@ -121,21 +121,45 @@
   section.block{padding:120px clamp(24px,6vw,96px);max-width:1280px;margin:0 auto}
   .label{font-size:14px;letter-spacing:.1em;color:var(--accent);font-weight:600;margin-bottom:14px}
   h2{font-size:clamp(28px,3.2vw,44px);line-height:1.3;margin:0 0 40px;letter-spacing:-.02em}
-  /* the whole service chapter fits one screen: wider row, short preview strips, compact card text
+  /* the whole service chapter fits one screen: wide row, each card shows its preview large on the left
      (bottom padding leaves room for the slanted top edge of SKILLS, which overlaps this section) */
-  #work{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
-    padding-top:5svh;padding-bottom:calc(4svh + clamp(36px,5.5vw,80px));padding-inline:max(clamp(24px,5vw,80px),calc((100% - 1240px)/2))}
+  #work{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+    padding-top:5svh;padding-bottom:calc(4svh + clamp(36px,5.5vw,80px));padding-inline:max(32px,calc((100% - 1320px)/2))}
   #work h2{font-size:clamp(26px,2.6vw,38px);margin-bottom:12px}
   #work .cards{gap:14px}
   #work .card{padding:16px 22px}
-  #work .shot{width:calc(100% + 44px);margin:-16px -22px 12px;height:clamp(56px,calc(16svh - 54px),110px)}
-  #work .shot.phones img{top:14px}#work .shot.phones img:nth-child(2){top:8px}
-  #work .shot.desk img.d{top:12px}#work .shot.desk img.m{top:24px}
+  #work .card:has(.shot){display:grid;grid-template-columns:46% 1fr;column-gap:20px;align-content:start}
+  #work .card:has(.shot)>*:not(.shot){grid-column:2}
+  #work .shot{grid-column:1;grid-row:1/span 9;width:auto;height:auto;min-height:100%;margin:-16px 0 -16px -22px;border-radius:18px 0 0 18px;border-bottom:0;border-right:1px solid var(--line)}
+  #work .shot.phones img{width:31%;top:12%}#work .shot.phones img:nth-child(1){left:3%}#work .shot.phones img:nth-child(2){left:34.5%;top:7%}#work .shot.phones img:nth-child(3){left:66%}
+  #work .shot.desk img.d{width:118%;left:7%;top:10%}#work .shot.desk img.m{width:30%;right:4%;top:30%}#work .shot.desk.solo img.d{width:125%}
   #work .card h3{font-size:19px}
   #work .card .one{font-size:14.5px;margin:6px 0 8px}
   #work .card ul{font-size:13px;line-height:1.55;margin-bottom:8px}
   #work .card .tech{font-size:12px}
   #work .card .link{font-size:13px;margin-top:4px}
+  /* a new chapter opens: two dark doors meet at a gold seam with the chapter line written across them,
+     the seam lights up, then the doors swing open and the page behind rises in */
+  .wkGate{position:absolute;inset:0;z-index:5;perspective:1800px;pointer-events:none}
+  .wkGate .door{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;backface-visibility:hidden;
+    transition:transform 1.25s cubic-bezier(.65,0,.25,1),filter 1.25s;box-shadow:inset 0 0 120px rgba(0,0,0,.35)}
+  .wkGate .l{left:0;transform-origin:left center;background:linear-gradient(90deg,#161b27,#232b3d)}
+  .wkGate .r{right:0;transform-origin:right center;background:linear-gradient(270deg,#161b27,#232b3d)}
+  .wkGate .door p{position:absolute;top:50%;width:200%;margin:0;transform:translateY(-50%);text-align:center;white-space:nowrap;
+    font-size:clamp(30px,4vw,64px);font-weight:800;letter-spacing:-.02em;color:#d9a441;opacity:0;transition:opacity .7s .25s}
+  .wkGate .l p{left:0}.wkGate .r p{right:0}
+  .wkGate .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#ffd27a;box-shadow:0 0 18px 4px rgba(255,200,110,.75),0 0 60px 12px rgba(255,190,90,.35);
+    transform:scaleY(0);transition:transform .7s cubic-bezier(.3,0,.2,1),opacity .4s}
+  #work.gOn .wkGate .seam{transform:scaleY(1)}
+  #work.gOn .wkGate .door p{opacity:1}
+  #work.gOpen .wkGate .l{transform:rotateY(-100deg);filter:brightness(.6)}
+  #work.gOpen .wkGate .r{transform:rotateY(100deg);filter:brightness(.6)}
+  #work.gOpen .wkGate .seam{opacity:0}
+  #work.gReady :is(.wkLead,h2,.wkSub,.card){opacity:0;transform:translateY(26px)}
+  #work.gOpen :is(.wkLead,h2,.wkSub,.card){opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+  #work.gOpen .wkLead{transition-delay:.55s}#work.gOpen h2{transition-delay:.65s}#work.gOpen .wkSub{transition-delay:.75s}
+  #work.gOpen .card:nth-child(1){transition-delay:.85s}#work.gOpen .card:nth-child(2){transition-delay:.95s}
+  #work.gOpen .card:nth-child(3){transition-delay:1.05s}#work.gOpen .card:nth-child(4){transition-delay:1.15s}
   #work .wkLead{margin:0 0 10px;font-size:clamp(15px,1.3vw,18px);font-weight:700;letter-spacing:.04em;color:#d9a441}
   #work .wkSub{margin:-4px 0 18px;color:#9ea8ba;font-size:clamp(16px,1.4vw,20px)}
   /* service previews: one still cover per card, nothing to click */
@@ -199,13 +223,11 @@
   #about{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%2080'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2080%20L-40%2033.3%20Q-40%2033.3%20-16.0%2034.6%20Q8%2035.9%2032.0%2040.8%20Q56%2045.7%2080.0%2048.6%20Q104%2051.4%20128.0%2049.1%20Q152%2046.7%20176.0%2045.1%20Q200%2043.4%20224.0%2044.5%20Q248%2045.6%20272.0%2051.9%20Q296%2058.1%20320.0%2058.4%20Q344%2058.7%20368.0%2057.3%20Q392%2055.9%20416.0%2059.2%20Q440%2062.5%20464.0%2063.4%20Q488%2064.3%20512.0%2054.5%20Q536%2044.7%20560.0%2051.4%20Q584%2058.2%20608.0%2051.0%20Q632%2043.9%20656.0%2042.4%20Q680%2040.9%20704.0%2042.6%20Q728%2044.4%20752.0%2040.5%20Q776%2036.6%20800.0%2042.7%20Q824%2048.7%20848.0%2044.8%20Q872%2040.8%20896.0%2040.7%20Q920%2040.7%20944.0%2042.2%20Q968%2043.7%20992.0%2040.6%20Q1016%2037.5%201040.0%2035.6%20Q1064%2033.8%201088.0%2034.5%20Q1112%2035.2%201136.0%2031.7%20Q1160%2028.2%201184.0%2028.6%20Q1208%2029.0%201232.0%2028.8%20Q1256%2028.6%201280.0%2035.1%20Q1304%2041.7%201328.0%2037.8%20Q1352%2033.9%201376.0%2043.8%20Q1400%2053.7%201424.0%2050.2%20L1448%2046.8%20L1448%2080Z'%2F%3E%3C%2Fsvg%3E")} #career{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%2080'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2080%20L0%2044%20C360%204%201080%2084%201440%2022%20L1440%2080Z'%2F%3E%3C%2Fsvg%3E")} #way{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%2080'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2080%20L0%2044%20C360%204%201080%2084%201440%2022%20L1440%2080Z'%2F%3E%3C%2Fsvg%3E");}
   #skills{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%2080'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%2080%20L1440%200%20L1440%2080Z'%2F%3E%3C%2Fsvg%3E")} #contact{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201440%2080'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%200%20L1440%2080%20L0%2080Z'%2F%3E%3C%2Fsvg%3E")}
   /* WORK: revealed by a growing circle (radius set by script) */
-  #work{clip-path:circle(var(--r,150%) at 50% 0)}
   /* dark sections */
   #work .label,#skills .label,#contact .label{color:#d9a441}
   #work h2,#skills,#contact{color:#f1e6de}
   #work h2 span{color:#9ea8ba!important}
   #termSrcWrap{color:#8d96a6}
-  @media (prefers-reduced-motion:reduce){#work{clip-path:none}}
   /* CAREER: the screen is pinned and scrolling down slides the projects sideways — loud colours, one per project, and each panel pops in as it arrives */
   #career{padding:0!important;height:calc(100svh + var(--n) * 70svh);background:#14183a}
   .cvPin{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -673,7 +695,7 @@
       <p class="one" data-k="w4.one">보험 약관을 근거로 "이 일, 내 보험으로 보장되나요?"에 답하는 AI</p>
       <ul data-k="w4.points"><li>약관 조항 나누기 → 의미 검색 → AI 판정 → 근거가 실제 약관에 있는지 다시 검증</li><li>보험증권 PDF에서 개인정보를 가린 뒤 가입한 특약만 AI에 전달</li><li>테스트 108개</li></ul>
       <div class="tech" data-k="w4.tech">Next.js · TypeScript · PostgreSQL · 임베딩 검색</div>
-      <div class="link"><a data-k="w4.link" href="https://github.com/vipuoow/nof-insure-cover" target="_blank" rel="noopener">코드 보기 (GitHub)</a></div>
+      <div class="link"><a data-k="w4.link" href="https://github.com/vipuoow/nof-insure-cover" target="_blank" rel="noopener">코드 보기</a></div>
     </article>
     <article class="card">
       <div class="shot desk solo" aria-hidden="true"><img class="d" src="shots/admin/02-jobs.webp" alt="" loading="lazy"></div>
@@ -681,7 +703,6 @@
       <p class="one" data-k="w3.one">접수부터 납품까지 품목별 진행 관리, 메일 자동 분류·답장, 견적서 PDF</p>
       <ul data-k="w3.points"><li>대표 메일함을 10분마다 읽어 자동 분류, 원본 메일에 실제 답장 발송</li><li>견적서 PDF 자동 생성, 단가표·전화번호부 가져오기</li><li>현업 피드백을 반영한 결정 88건 이상을 문서로 기록</li></ul>
       <div class="tech" data-k="w3.tech">Next.js · Supabase · @react-pdf · IMAP/SMTP · Docker</div>
-      <div class="link"><a data-k="w3.link" href="#contact">비공개 · 면접에서 시연 가능</a></div>
     </article>
     <article class="card">
       <div class="shot desk" aria-hidden="true"><img class="d" src="shots/snad/01-home-desktop.webp" alt="" loading="lazy"><img class="m" src="shots/snad/08-home-mobile.webp" alt="" loading="lazy"></div>
@@ -958,16 +979,23 @@ onScroll();
    secs=Math.max(1,Math.round((performance.now()-T0)/1000));termRender(reduce);},{threshold:.45}).observe(mon);
  // when the text is edited, redraw right away (only after it has printed once)
  [srcP,srcT].forEach(e=>e.addEventListener('input',()=>{if(secs!=null)termRender(true);}));}
-// ================= section edges: WORK circle reveal =================
+// ================= WORK: a new chapter opens =================
+// The doors are built here (so without script the page simply shows). When most of the section is on screen:
+// the seam lights and the chapter line shows (gOn), then the doors swing open and the content rises (gOpen).
+// Once the section has left the screen completely, it closes again so the next visit opens it anew.
 {const work=document.getElementById('work');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0;
- const ease=t=>1-Math.pow(1-t,3);
- function edges(){raf=0;const vh=innerHeight;
-   const r=work.getBoundingClientRect(),t=clamp((vh-r.top)/(vh*0.85));
-   work.style.clipPath=t>=1?'none':`circle(${(ease(t)*Math.hypot(r.width/2,vh)).toFixed(1)}px at 50% 0)`;
-}
- if(reduce){work.style.clipPath='none';}
- else{const go=()=>{if(!raf)raf=requestAnimationFrame(edges);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);edges();}}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const line=work.querySelector('.wkLead').textContent;
+  const gate=document.createElement('div');gate.className='wkGate';gate.setAttribute('aria-hidden','true');
+  gate.innerHTML='<div class="door l"><p></p></div><div class="door r"><p></p></div><div class="seam"></div>';
+  gate.querySelectorAll('p').forEach(p=>p.textContent=line);
+  work.prepend(gate);work.classList.add('gReady');
+  let timer=0,shown=false;
+  new IntersectionObserver(es=>{const e=es[0];
+    if(e.intersectionRect.height>=innerHeight*.55&&!shown)   // by screen share, so a tall (phone) section opens too
+    {shown=true;work.classList.add('gOn');timer=setTimeout(()=>work.classList.add('gOpen'),1100);}
+    else if(!e.isIntersecting&&shown){shown=false;clearTimeout(timer);work.classList.remove('gOn','gOpen');}
+  },{threshold:Array.from({length:21},(_,i)=>i/20)}).observe(work);}}
 // ================= CAREER: vertical scroll → one panel hands over to the next =================
 // Panels are stacked. Each one comes in from the right, or from the top when it says data-enter="top"
 // (프로젝트 한강 → JUVIS drops down from above); the one in front is pushed out the opposite way.
