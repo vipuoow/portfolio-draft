@@ -219,12 +219,17 @@
   @media (prefers-reduced-motion:reduce){#work{clip-path:none}.timeline:after{transform:none}.job:before{transform:none;opacity:1}}
   /* ===== ABOUT: 17-second story — a pile of information → think → Claude → sort & send out → errors come back → fixed, out again ===== */
   #about{position:relative}
-  .aiCap{min-height:2.7em;margin:0 0 4px;text-align:center;font-size:clamp(21px,2.3vw,32px);font-weight:500;line-height:1.35;letter-spacing:-.025em;color:rgba(47,58,79,.6)}
+  /* chapter 2 fills exactly one screen (nothing else visible) and the page snaps to it when you scroll close */
+  html{scroll-snap-type:y proximity}
+  /* the next chapter's brush edge overlaps the bottom of this one, so the section is one screen + that edge, keeping the edge below the fold */
+  #about{scroll-snap-align:start;scroll-snap-stop:normal;min-height:calc(100svh + clamp(36px,5.5vw,80px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+    padding-top:clamp(56px,9svh,110px)!important;padding-bottom:calc(clamp(24px,4svh,48px) + clamp(36px,5.5vw,80px))!important}
+  .aiCap{min-height:2.7em;margin:0 0 4px;text-align:center;font-size:clamp(27px,3vw,42px);font-weight:500;line-height:1.35;letter-spacing:-.025em;color:rgba(47,58,79,.6)}
   .aiCap strong{font-weight:800;color:var(--ink)}
-  /* stage, button bar and replay share one centred width that keeps the whole scene inside one screen */
-  .aiBar,.aiWrap,.aiBtns{width:min(100%,calc((100svh - 250px)*16/9));margin-inline:auto}
+  /* stage and button bar share one centred width that keeps caption + scene inside one screen */
+  .aiBar,.aiWrap{width:min(100%,calc((100svh - clamp(56px,9svh,110px) - clamp(24px,4svh,48px) - 2.7*clamp(27px,3vw,42px) - 60px)*16/9));margin-inline:auto}
   .aiBar{display:flex;justify-content:flex-end;height:38px;margin-bottom:14px}
-  @media (max-width:700px){.aiBar,.aiWrap,.aiBtns{width:100%}.aiBar{height:30px;margin-bottom:8px}}
+  @media (max-width:700px){.aiBar,.aiWrap{width:100%}.aiBar{height:30px;margin-bottom:8px}}
   .aiCap p{margin:0;white-space:pre-line;transition:opacity .25s,transform .25s}
   .aiCap p.out{opacity:0;transform:translateY(6px)}
   .aiWrap{position:relative;aspect-ratio:16/9;overflow:hidden}
@@ -298,10 +303,9 @@
     transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
   .ai-me .mark.on{opacity:1;transform:none}
   .ai-me .mark.bang{color:#D97757}
-  .aiBtns{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
-  #aiNew,#aiReplay{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fffaf7;border:1px solid var(--line);
+  #aiNew{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fffaf7;border:1px solid var(--line);
     border-radius:999px;padding:8px 16px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
-  #aiNew.show,#aiReplay.show{opacity:1;pointer-events:auto}
+  #aiNew.show{opacity:1;pointer-events:auto}
   /* glass request button, top-right of the stage; shown from the sorting scene until 5 s before the end */
   #aiNew{font-size:13px;padding:7px 14px 7px 12px;color:#2f3a4f;
     background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));
@@ -397,7 +401,6 @@
       <div class="ai-me" data-pose="idle"><span class="mark"></span><div class="fig"><img src="ro.png" alt="" data-p="idle"><img src="ro2.png" alt="" data-p="think"><img src="ro3.png" alt="" data-p="ok"><img src="ro4.png" alt="" data-p="back"><img src="ro7.png" alt="" data-p="back2"><img src="ro5.png" alt="" data-p="pointL"><img src="ro6.png" alt="" data-p="point"><img src="ro8.png" alt="" data-p="sit"></div></div>
     </div>
   </div>
-  <div class="aiBtns"><button id="aiReplay" type="button">다시 보기 ↺</button></div>
   <div id="aiSrc">소개 모션 문구 (편집 중에만 보여요 · 장면에 맞춰 바뀌고, 마지막 문구는 끝난 뒤 계속 보여요)
     <div data-k="ai.c1">*수많은 정보* 속에서</div>
     <div data-k="ai.c2">무엇보다 *업무*를 *이해*합니다.</div>
@@ -767,10 +770,10 @@ onScroll();
    jobs.forEach(j=>j.classList.toggle('lit',j.offsetTop+8<=d*tr.height+1));}
  if(reduce){work.style.clipPath='none';jobs.forEach(j=>j.classList.add('lit'));}
  else{const go=()=>{if(!raf)raf=requestAnimationFrame(edges);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);edges();}}
-// ================= ABOUT: 31-second story (plays once when it comes into view; "다시 보기" replays) =================
+// ================= ABOUT: 31-second story (plays when it comes into view; leaving the chapter and coming back plays it again from the start) =================
 {const about=document.getElementById('about'),wrap=about.querySelector('.aiWrap'),stage=document.getElementById('aiStage');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const capEl=document.getElementById('aiCap'),replay=document.getElementById('aiReplay'),newBtn=document.getElementById('aiNew');
+ const capEl=document.getElementById('aiCap'),newBtn=document.getElementById('aiNew');
  const src=k=>{const e=document.querySelector(`[data-k="${k}"]`);return e?e.innerText.replace(/\n+$/,''):'';};
  const tallies=[...stage.querySelectorAll('.tally')],lanes=[...stage.querySelectorAll('.lane')],gate=stage.querySelector('.gate'),gateI=gate.querySelector('i'),puff=stage.querySelector('.puff');
  const cl=stage.querySelector('.claude'),clBody=cl.querySelector('.bd'),eyes=cl.querySelector('.eyes'),bal=stage.querySelector('.bal'),flowEls=[...bal.querySelectorAll('[data-s]')],bal2=stage.querySelector('.bal2'),flow2Els=[...bal2.querySelectorAll('[data-s]')],gfill=bal2.querySelector('.gf'),gx=bal2.querySelector('.gx'),piles=[...stage.querySelectorAll('.pile')],glow=stage.querySelector('.glow'),sparks=[...stage.querySelectorAll('.spark')];
@@ -952,7 +955,7 @@ onScroll();
    piles.forEach((p,i)=>{const w=Math.min(TX-48-GX,cnt[i]*3.2);p.style.width=w+'px';pos(p,TX-34-w,LY[i],1,0,w>0&&(i<5?(i<4||t>=23600):born[i]!=null)?1:0);});
    tallies.forEach((el,i)=>{const f=i<5?sm(seg(t,i<4?10800+i*90:23700,400)):born[i]==null?0:sm((lc-born[i])/400);pos(el,TX,LY[i],.6+.4*f,0,f);const b=el.firstChild,v=String(cnt[i]);
      if(b.textContent!==v){b.textContent=v;el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),140);}});
-   replay.classList.toggle('show',t>=END+300&&!reduce);newBtn.classList.toggle('show',t>=11000&&t<END-5000);}
+   newBtn.classList.toggle('show',t>=11000&&t<END-5000);}
  let t=0,last=0,vis=false,raf=0;
  // live clock for the button: keeps running only while added requests are moving
  let lc=0,lraf=0,llast=0;const extras=[];
@@ -996,9 +999,13 @@ onScroll();
  const play=()=>{if(!raf&&vis&&t<END+400){last=0;raf=requestAnimationFrame(frame);}};
  fit();addEventListener('resize',()=>{fit();draw(Math.min(t,END+400));});
  if(reduce){t=END+400;draw(t);}
- else{draw(0);new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)play();},{threshold:.4}).observe(wrap);}
- replay.addEventListener('click',()=>{extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;nextAuto.length=0;newBtn.textContent=btnLabel;
-   while(lanes.length>5){lanes.pop().remove();piles.pop().remove();tallies.pop().remove();LY.pop();}born.length=0;C.length=5;t=0;capIdx=-1;draw(0);play();});
+ function reset(){cancelAnimationFrame(raf);cancelAnimationFrame(lraf);raf=lraf=0;
+   extras.forEach(o=>o.el.remove());extras.length=0;extras.lc=undefined;reqNo=0;held.length=0;newCap=7;nextAuto.length=0;newBtn.textContent=btnLabel;
+   while(lanes.length>5){lanes.pop().remove();piles.pop().remove();tallies.pop().remove();LY.pop();}born.length=0;C.length=5;t=0;lc=0;capIdx=-1;draw(0);}
+ let gone=false;   // set once chapter 2 has completely left the screen
+ if(!reduce){draw(0);
+   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(gone){gone=false;reset();}play();}},{threshold:.6}).observe(wrap);
+   new IntersectionObserver(es=>{if(!es[0].isIntersecting&&t>0)gone=true;},{threshold:0}).observe(document.getElementById('about'));}
  // text edited in edit mode → caption follows
  document.querySelectorAll('#aiSrc [data-k]').forEach(e=>e.addEventListener('input',()=>{capIdx=-1;draw(Math.min(t,END+400));}));}
 
