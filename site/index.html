@@ -205,32 +205,40 @@
   #work h2 span{color:#9ea8ba!important}
   #termSrcWrap{color:#8d96a6}
   @media (prefers-reduced-motion:reduce){#work{clip-path:none}}
-  /* CAREER: the screen is pinned and scrolling down slides the projects sideways, one full-screen panel each, each with its own colour */
-  #career{padding:0!important;height:calc(100svh + var(--n) * 70svh)}
+  /* CAREER: the screen is pinned and scrolling down slides the projects sideways — loud colours, one per project, and each panel pops in as it arrives */
+  #career{padding:0!important;height:calc(100svh + var(--n) * 70svh);background:#14183a}
   .cvPin{position:sticky;top:0;height:100svh;overflow:hidden}
   .cvTrack{display:flex;height:100%;will-change:transform}
-  .cvP{flex:0 0 100vw;height:100%;box-sizing:border-box;background:var(--pc);position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-    align-content:center;gap:clamp(24px,5vw,90px);padding:clamp(70px,10svh,120px) clamp(24px,7vw,130px) clamp(90px,14svh,140px)}
+  .cvP{flex:0 0 100vw;height:100%;box-sizing:border-box;background:var(--pc);color:var(--pf);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    align-content:center;gap:clamp(24px,5vw,90px);padding:clamp(70px,10svh,120px) clamp(24px,7vw,130px)}
   .cvIntro{display:flex;flex-direction:column;justify-content:center}
-  .cvIntro h2{font-size:clamp(40px,6vw,92px);margin:0 0 24px}
-  .cvLead{white-space:pre-line;font-size:clamp(17px,1.5vw,22px);line-height:1.6;color:#4a3f38;margin:0 0 36px}
-  .cvCos{display:flex;gap:clamp(20px,4vw,64px);margin:0}.cvCos dt{font-size:13px;color:var(--sub)}.cvCos dd{margin:4px 0 0;font-size:clamp(16px,1.4vw,20px);font-weight:700}
-  .cvNo{position:absolute;left:clamp(24px,7vw,130px);top:clamp(40px,8svh,90px);font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
-  .cvHead h3{font-size:clamp(36px,5.2vw,84px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px;word-break:keep-all}
-  .cvHead p{font-size:clamp(16px,1.5vw,22px);color:#4a3f38;margin:0}
-  .cvMeta{margin:0;align-self:center;border-top:1px solid rgba(42,34,29,.18)}
-  .cvRow{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(42,34,29,.18)}
-  .cvRow dt{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--sub);padding-top:3px}
-  .cvRow dd{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.55;word-break:keep-all}
-  .cvBar{position:absolute;left:clamp(24px,7vw,130px);right:clamp(24px,7vw,130px);bottom:clamp(28px,5svh,48px);display:flex;align-items:center;gap:18px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ink)}
-  .cvBar i{flex:1;height:2px;background:rgba(42,34,29,.15);position:relative}
-  .cvBar em{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
-  .cvBar b{font-weight:800}
-  .cvMore span{display:inline-block;animation:cvNudge 1.4s ease-in-out infinite}
-  @keyframes cvNudge{50%{transform:translateX(5px)}}
-  .cvBar.end .cvMore{opacity:0;transition:opacity .3s}
-  @media (max-width:800px){.cvP{grid-template-columns:1fr;align-content:center;gap:22px}.cvRow{grid-template-columns:48px 1fr;padding:10px 0}}
-  @media (prefers-reduced-motion:reduce){.cvMore span{animation:none}}
+  .cvIntro h2{position:relative;align-self:flex-start;font-size:clamp(48px,7.5vw,120px);line-height:1.05;letter-spacing:-.035em;margin:0 0 clamp(36px,5svh,56px);padding-bottom:.32em}
+  /* two marker strokes under the title that snap in */
+  .cvU{position:absolute;left:-.04em;height:.09em;border-radius:.05em;background:var(--pa);transform-origin:0 50%;transform:scaleX(0) skewX(-12deg)}
+  .cvU:nth-of-type(1){bottom:.12em;width:104%;transition:transform .32s cubic-bezier(.7,0,.2,1) .15s}
+  .cvU:nth-of-type(2){bottom:-.04em;width:72%;background:#ff5fb0;transition:transform .28s cubic-bezier(.7,0,.2,1) .38s}
+  .cvIntro.on .cvU{transform:scaleX(1) skewX(-12deg)}
+  .cvLead{white-space:pre-line;font-size:clamp(17px,1.5vw,22px);line-height:1.6;opacity:.82;margin:0 0 36px}
+  .cvCos{display:flex;gap:clamp(20px,4vw,64px);margin:0}.cvCos dt{font-size:13px;opacity:.65}.cvCos dd{margin:4px 0 0;font-size:clamp(16px,1.4vw,20px);font-weight:700;color:var(--pa)}
+  .cvNo{position:absolute;right:-.06em;bottom:-.2em;font-size:clamp(220px,34vw,520px);font-weight:900;line-height:1;letter-spacing:-.06em;color:transparent;
+    -webkit-text-stroke:3px var(--pa);opacity:.55;pointer-events:none;transform:translateY(30%) rotate(-6deg);transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+  .cvHead,.cvMeta{position:relative}
+  .cvHead h3{font-size:clamp(40px,5.6vw,92px);line-height:1.04;letter-spacing:-.035em;margin:0 0 18px;word-break:keep-all}
+  .cvHead p{display:inline-block;font-size:clamp(15px,1.4vw,20px);font-weight:700;margin:0;padding:6px 12px;border-radius:6px;background:var(--pf);color:var(--pc)}
+  .cvMeta{margin:0;align-self:center;border-top:2px solid currentColor}
+  .cvRow{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+  .cvRow dt{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--pa);padding-top:3px}
+  .cvRow dd{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.55;word-break:keep-all;font-weight:500}
+  /* pop-in when a panel arrives (class .on is set by the script) */
+  .cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1)}
+  .cvP h3{transform:translateY(40px) scale(.92);transform-origin:0 100%}
+  .cvP.on h3,.cvP.on .cvHead p,.cvP.on .cvRow,.cvP.on .cvLead,.cvP.on .cvCos{opacity:1;transform:none}
+  .cvP.on .cvHead p{transition-delay:.12s}.cvP.on .cvLead{transition-delay:.45s}.cvP.on .cvCos{transition-delay:.55s}
+  .cvP.on .cvRow:nth-child(1){transition-delay:.16s}.cvP.on .cvRow:nth-child(2){transition-delay:.22s}.cvP.on .cvRow:nth-child(3){transition-delay:.28s}
+  .cvP.on .cvRow:nth-child(4){transition-delay:.34s}.cvP.on .cvRow:nth-child(5){transition-delay:.40s}.cvP.on .cvRow:nth-child(6){transition-delay:.46s}
+  .cvP.on .cvNo{transform:none;opacity:.6}
+  @media (max-width:800px){.cvP{grid-template-columns:1fr;align-content:center;gap:22px}.cvRow{grid-template-columns:48px 1fr;padding:9px 0}}
+  @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvNo,.cvU{transition:none!important}}
   /* ===== ABOUT: 17-second story — a pile of information → think → Claude → sort & send out → errors come back → fixed, out again ===== */
   #about{position:relative}
   /* chapter 2 fills exactly one screen (nothing else visible) and the page snaps to it when you scroll close */
@@ -441,55 +449,53 @@
 <section class="block edge" id="career" style="--n:8">
   <div class="cvPin">
     <div class="cvTrack">
-      <article class="cvP cvIntro" style="--pc:var(--c-career)">
-        <div class="label" data-k="career.label">CAREER</div>
-        <h2 data-k="career.title">경력 11년 2개월</h2>
+      <article class="cvP cvIntro" style="--pc:#14183a;--pf:#fff8f0;--pa:#ffd23f">
+        <h2><span data-k="career.title">경력 11년 2개월</span><i class="cvU"></i><i class="cvU"></i></h2>
         <p class="cvLead" data-k="career.lead">은행 CBDC부터 통신사, 다이어트 서비스까지.
 두 회사에서 맡았던 프로젝트 8개를 차례로 보여 드립니다.</p>
         <dl class="cvCos"><div><dt>2026.08 ~ 현재</dt><dd data-k="c1.co">(주)아톤 · 프리랜서</dd></div><div><dt>2015.11 ~ 2026.07</dt><dd data-k="c2.co">(주)오픈잇 · IT플랫폼사업팀 과장</dd></div></dl>
       </article>
-      <article class="cvP" style="--pc:#e8d5c9">
-        <div class="cvNo">01</div>
+      <article class="cvP" style="--pc:#ffd23f;--pf:#14183a;--pa:#e63946">
+        <div class="cvNo" aria-hidden="true">01</div>
         <div class="cvHead"><h3 data-k="k1.t">프로젝트 한강</h3><p data-k="k1.s">국민은행 CBDC 디지털 예금토큰·바우처 플랫폼</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k1.when">2026.08 ~ 현재</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k1.co">(주)아톤 · 프리랜서</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k1.cl">국민은행 DT추진부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k1.duty">CBDC 통화관리, 예금토큰 발행관리, 플랫폼 백엔드·관리자 화면 관리, 소스 관리, 송금·결제 테스트</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k1.res">전기차 충전 보조금 바우처, 한국전력 시설부담금 납부 등 실거래 사업 연계</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k1.tech">Java 17 · Spring Boot 3 · Kafka · Redis · Hyperledger Besu</dd></div></dl>
       </article>
-      <article class="cvP" style="--pc:#dfe3d6">
-        <div class="cvNo">02</div>
+      <article class="cvP" style="--pc:#ff5d5d;--pf:#fff8f0;--pa:#14183a">
+        <div class="cvNo" aria-hidden="true">02</div>
         <div class="cvHead"><h3 data-k="k2.t">JUVIS 다이어트 서비스</h3><p data-k="k2.s">운영·관리 · 서비스 책임</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k2.when">2022.01 ~ 2025.12</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k2.co">(주)오픈잇 · 과장</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k2.cl">JUVIS</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k2.duty">정책 수립, 서비스 운영, 고객 계약 관리</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k2.res">기획팀과의 소통 방식을 바꿔 VOC 응답 속도 3배, 고객 이탈률 26% 감소</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k2.tech">Java · JavaScript · React · SQL</dd></div></dl>
       </article>
-      <article class="cvP" style="--pc:#d9e0e6">
-        <div class="cvNo">03</div>
+      <article class="cvP" style="--pc:#3a6bff;--pf:#ffffff;--pa:#ffd23f">
+        <div class="cvNo" aria-hidden="true">03</div>
         <div class="cvHead"><h3 data-k="k3.t">JUVIS 서비스 구축</h3><p data-k="k3.s">전체 서비스를 잇는 API 허브와 사용자 앱</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k3.when">2019.01 ~ 2020.04 · 2021.09 ~ 2021.12</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k3.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k3.cl">JUVIS</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k3.duty">API 공통 허브 (전체 서비스 로직 처리), WebView 고객 정보·계약·다이어트 프로그램 관리</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k3.res">사용자 앱 기한 내 출시</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k3.tech">Java · JavaScript · SQL</dd></div></dl>
       </article>
-      <article class="cvP" style="--pc:#eadbc4">
-        <div class="cvNo">04</div>
+      <article class="cvP" style="--pc:#20c3a6;--pf:#0b2b27;--pa:#fff8f0">
+        <div class="cvNo" aria-hidden="true">04</div>
         <div class="cvHead"><h3 data-k="k4.t">자전거 쇼핑몰</h3><p data-k="k4.s">API · 어드민 · 사용자 웹</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k4.when">2021.03 ~ 2021.08</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k4.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k4.cl">자사 서비스</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k4.duty">API·어드민·사용자 웹 개발</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k4.res">React SPA 도입으로 화면 속도 3배</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k4.tech">Java · React · SQL</dd></div></dl>
       </article>
-      <article class="cvP" style="--pc:#dcd6e4">
-        <div class="cvNo">05</div>
+      <article class="cvP" style="--pc:#7a5cff;--pf:#ffffff;--pa:#ffd23f">
+        <div class="cvNo" aria-hidden="true">05</div>
         <div class="cvHead"><h3 data-k="k5.t">SKT AWS 5GX CAP</h3><p data-k="k5.s">API · 웹 어드민</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k5.when">2020.09 ~ 2021.03</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k5.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k5.cl">SKT</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k5.duty">MSA 개발·운영 (API·웹 어드민)</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k5.res">MSA 구조 적용으로 장애 대응 시간 단축</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k5.tech">Java · Vue.js · SQL · MSA</dd></div></dl>
       </article>
-      <article class="cvP" style="--pc:#d6e2df">
-        <div class="cvNo">06</div>
+      <article class="cvP" style="--pc:#ff9f1c;--pf:#2a1600;--pa:#fff8f0">
+        <div class="cvNo" aria-hidden="true">06</div>
         <div class="cvHead"><h3 data-k="k6.t">Weather Planet 웨더퐁</h3><p data-k="k6.s">날씨 데이터 수집·보정, 웹</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k6.when">2018.04 ~ 2019.01</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k6.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k6.cl">SK TechX</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k6.duty">대규모 날씨 데이터 수집·정제</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k6.tech">Java · Node.js</dd></div></dl>
       </article>
-      <article class="cvP" style="--pc:#e6d7d3">
-        <div class="cvNo">07</div>
+      <article class="cvP" style="--pc:#14183a;--pf:#ffd23f;--pa:#ff5d5d">
+        <div class="cvNo" aria-hidden="true">07</div>
         <div class="cvHead"><h3 data-k="k7.t">전자발찌 연구과제</h3><p data-k="k7.s">유지보수</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k7.when">2017.12 ~ 2018.03</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k7.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k7.cl">법무부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k7.duty">위치추적 로직 리팩토링</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k7.res">범위 오차 개선</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k7.tech">Java · JavaScript</dd></div></dl>
       </article>
-      <article class="cvP" style="--pc:#e4dfcf">
-        <div class="cvNo">08</div>
+      <article class="cvP" style="--pc:#ff5fb0;--pf:#ffffff;--pa:#14183a">
+        <div class="cvNo" aria-hidden="true">08</div>
         <div class="cvHead"><h3 data-k="k8.t">RTS/UCMS 로밍 서비스</h3><p data-k="k8.s">어드민 웹</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k8.when">2017.02 ~ 2017.11</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k8.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k8.cl">SKT</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k8.duty">로밍 요금제 관리 사용자 화면 개발</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k8.tech">Java · JavaScript</dd></div></dl>
       </article>
     </div>
-    <div class="cvBar" aria-hidden="true"><span class="cvCount"><b>00</b> / 08</span><i><em></em></i><span class="cvMore">SCROLL <span>›››</span></span></div>
   </div>
 </section>
 
@@ -829,14 +835,15 @@ onScroll();
 }
  if(reduce){work.style.clipPath='none';}
  else{const go=()=>{if(!raf)raf=requestAnimationFrame(edges);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);edges();}}
-// ================= CAREER: vertical scroll → panels slide sideways =================
-{const sec=document.getElementById('career'),track=sec.querySelector('.cvTrack'),bar=sec.querySelector('.cvBar'),fill=bar.querySelector('em'),cnt=bar.querySelector('b');
- const panels=track.children.length;let raf=0;
+// ================= CAREER: vertical scroll → panels slide sideways; the panel in front pops in =================
+{const sec=document.getElementById('career'),track=sec.querySelector('.cvTrack'),ps=[...track.children];
+ let raf=0,cur=-1;
  function slide(){raf=0;const r=sec.getBoundingClientRect(),run=r.height-innerHeight,pr=clamp(-r.top/run);
    // hold each panel still for a moment: progress moves in steps with a smooth hand-over between them
-   const x=pr*(panels-1),k=Math.floor(x),f=x-k,HOLD=.35,g=clamp((f-HOLD)/(1-HOLD)),e=g<.5?2*g*g:1-(-2*g+2)**2/2,pos=Math.min(panels-1,k+e);
+   const x=pr*(ps.length-1),k=Math.floor(x),f=x-k,HOLD=.35,g=clamp((f-HOLD)/(1-HOLD)),e=g<.5?2*g*g:1-(-2*g+2)**2/2,pos=Math.min(ps.length-1,k+e);
    track.style.transform=`translate3d(${(-pos*100).toFixed(3)}vw,0,0)`;
-   fill.style.transform=`scaleX(${pr.toFixed(4)})`;cnt.textContent=String(Math.round(pos)).padStart(2,'0');bar.classList.toggle('end',pr>.98);}
+   const inView=r.top<innerHeight*0.45&&r.bottom>innerHeight*0.55,idx=inView?Math.round(pos):-1;
+   if(idx!==cur){cur=idx;ps.forEach((p,i)=>p.classList.toggle('on',i===idx));}}
  const go=()=>{if(!raf)raf=requestAnimationFrame(slide);};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);slide();}
 // ================= ABOUT: 31-second story (plays when it comes into view; leaving the chapter and coming back plays it again from the start) =================
 {const about=document.getElementById('about'),wrap=about.querySelector('.aiWrap'),stage=document.getElementById('aiStage');
