@@ -311,6 +311,23 @@
   .cvLogo .cvGlass{background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(232,238,248,.55));border-color:rgba(11,42,91,.14)}   /* glass on a white page: a faint blue tint so the edge shows */
   .cvLogo .cvGlass:before{box-shadow:inset 0 0 0 1px rgba(11,42,91,.08),inset 0 14px 24px -14px rgba(255,255,255,.9)}
   .cvLogo .cvGlass img{aspect-ratio:.8;object-fit:contain;padding:14% 18%;box-sizing:border-box}
+  /* 로밍: SK colours as a sunset sky; a plane climbs in from the bottom left, leaves a contrail and keeps cruising past drifting clouds */
+  .cvRoam{background:linear-gradient(170deg,#f47725 0%,#f15a22 30%,#ea002c 75%,#c4001f 100%)}
+  .cvRoam .cvRow dt{color:#ffd2b0}
+  .cvSky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .cvRoam>*:not(.cvSky):not(.cvNo){position:relative}
+  .cvSky .cl{fill:#fff;opacity:.16}
+  .cvSky .clouds{animation:skyDrift 26s linear infinite}
+  @keyframes skyDrift{from{transform:translateX(0)}to{transform:translateX(-160px)}}
+  .cvSky .trail{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.4}
+  .cvRoam.on .cvSky .trail{stroke-dashoffset:0;transition:stroke-dashoffset 3.2s cubic-bezier(.25,.1,.25,1)}
+  .cvRoam.on .cvSky .trail{animation:trailFade 3s ease 3.4s forwards}
+  @keyframes trailFade{to{opacity:.14}}
+  .cvSky .plane path{fill:#fff;filter:drop-shadow(0 6px 6px rgba(90,0,10,.35))}
+  .cvSky .plane{opacity:0}.cvRoam.on .cvSky .plane{opacity:1}
+  .cvSky .bob{animation:planeBob 3.6s ease-in-out infinite}
+  @keyframes planeBob{50%{transform:translate(4px,-7px) rotate(-2deg)}}
+  @media (prefers-reduced-motion:reduce){.cvSky .clouds,.cvSky .bob{animation:none}}
   /* pop-in when a panel arrives (class .on is set by the script) */
   .cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos{opacity:0;transform:translateY(28px);transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1)}
   .cvP h3{transform:translateY(40px) scale(.92);transform-origin:0 100%}
@@ -616,7 +633,18 @@
         <div class="cvSide"><div class="cvHead"><h3 data-k="k7.t">전자발찌 연구과제</h3><p data-k="k7.s">유지보수</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k7.when">2017.12 ~ 2018.03</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k7.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k7.cl">법무부</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k7.duty">위치추적 로직 리팩토링</dd></div><div class="cvRow"><dt>결과</dt><dd data-k="k7.res">범위 오차 개선</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k7.tech">Java · JavaScript</dd></div></dl></div>
       </article>
-      <article class="cvP" style="--pc:#ff5fb0;--pf:#ffffff;--pa:#14183a">
+      <article class="cvP cvRoam" style="--pc:#ea002c;--pf:#ffffff;--pa:#ffd2b0">
+        <svg class="cvSky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="clouds">
+            <path class="cl c1" d="M0 30 C0 18 12 12 22 16 C26 4 44 0 54 10 C62 2 80 6 80 20 C92 20 98 30 92 38 L6 38 C-2 38 -2 30 0 30 Z" transform="translate(1250 110) scale(1.6)"/>
+            <path class="cl c2" d="M0 30 C0 18 12 12 22 16 C26 4 44 0 54 10 C62 2 80 6 80 20 C92 20 98 30 92 38 L6 38 C-2 38 -2 30 0 30 Z" transform="translate(980 330) scale(1.1)"/>
+            <path class="cl c3" d="M0 30 C0 18 12 12 22 16 C26 4 44 0 54 10 C62 2 80 6 80 20 C92 20 98 30 92 38 L6 38 C-2 38 -2 30 0 30 Z" transform="translate(300 120) scale(.9)"/>
+            <path class="cl c4" d="M0 30 C0 18 12 12 22 16 C26 4 44 0 54 10 C62 2 80 6 80 20 C92 20 98 30 92 38 L6 38 C-2 38 -2 30 0 30 Z" transform="translate(1400 520) scale(1.3)"/>
+          </g>
+          <path id="roamPath" class="trail" pathLength="1" d="M40 960 C 120 780, 110 420, 330 250 S 640 110, 820 95"/>
+          <g class="plane"><g class="bob"><path d="M34 0 C34 -3 30 -4 26 -4 L8 -4 L-6 -22 L-14 -22 L-4 -4 L-20 -4 L-26 -12 L-31 -12 L-27 -2 L-27 2 L-31 12 L-26 12 L-20 4 L-4 4 L-14 22 L-6 22 L8 4 L26 4 C30 4 34 3 34 0 Z" transform="scale(1.5)"/></g>
+            <animateMotion class="fly" dur="3.2s" begin="indefinite" fill="freeze" rotate="auto" keySplines=".25 .1 .25 1" keyTimes="0;1" calcMode="spline"><mpath href="#roamPath"/></animateMotion></g>
+        </svg>
         <div class="cvNo" aria-hidden="true">06</div>
         <div class="cvHead"><h3 data-k="k8.t">RTS/UCMS 로밍 서비스</h3><p data-k="k8.s">어드민 웹</p></div>
         <dl class="cvMeta"><div class="cvRow"><dt>기간</dt><dd data-k="k8.when">2017.02 ~ 2017.11</dd></div><div class="cvRow"><dt>소속</dt><dd data-k="k8.co">(주)오픈잇</dd></div><div class="cvRow"><dt>고객</dt><dd data-k="k8.cl">SKT</dd></div><div class="cvRow"><dt>담당</dt><dd data-k="k8.duty">로밍 요금제 관리 사용자 화면 개발</dd></div><div class="cvRow"><dt>기술</dt><dd data-k="k8.tech">Java · JavaScript</dd></div></dl>
@@ -998,6 +1026,9 @@ onScroll();
    if(panel.classList.contains('on'))raf=requestAnimationFrame(frame);else{ctx.clearRect(0,0,W,H);last=0;}}
  if(!reduce){new MutationObserver(()=>{if(panel.classList.contains('on')&&!raf){if(!W)size();last=0;raf=requestAnimationFrame(frame);}}).observe(panel,{attributes:true,attributeFilter:['class']});
    addEventListener('resize',()=>{if(W)size();});}}}
+// 로밍 panel: the plane takes off along its path each time the panel comes to the front
+{const panel=document.querySelector('.cvRoam');if(panel){const fly=panel.querySelector('.fly'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let was=false;
+ new MutationObserver(()=>{const on=panel.classList.contains('on');if(on&&!was){if(reduce){fly.beginElementAt(-10);}else fly.beginElement();}was=on;}).observe(panel,{attributes:true,attributeFilter:['class']});}}
 // pictures in the career panels lean toward the mouse and grow a little
 document.querySelectorAll('.cvShot').forEach(f=>{const img=f.querySelector('img');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
