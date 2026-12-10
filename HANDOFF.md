@@ -47,7 +47,7 @@ Claude Code에게는 `~/dev/portfolio-draft`에서 "HANDOFF.md 읽고 2차 할 �
 
 **뺀 것 (다시 넣지 말 것)**: 커서 따라 고개 돌리기·눈동자·놀람, 타이핑 말풍선, 상단 메뉴(문인호·소개·일하는 방식…), 제목 아래 진행 막대, 코드 조각 튀어나오는 효과.
 
-**구역 순서**: 첫 화면 → ABOUT → CAREER → HOW I WORK → WORK → SKILLS → CONTACT
+**구역 순서**: 첫 화면 → ABOUT → CAREER → WORK → SKILLS → CONTACT (HOW I WORK·일하는 방식은 2026-12-11 삭제)
 
 ## 2차 할 일
 
