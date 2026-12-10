@@ -184,13 +184,32 @@
   .card ul{margin:0 0 18px;padding-left:0;list-style:none;color:#4a3f38;font-size:15px}
   .card .tech{font-size:13px;color:var(--sub)}
   .card .link{font-size:14px;color:var(--navy);margin-top:10px}
-  .skills{display:grid;grid-template-columns:160px 1fr;gap:14px 24px;font-size:17px}
-  .skills .k{font-weight:600}
+  /* SKILLS tied to the career: point at a project and the tech it used lights up; point at a tech and the projects that used it light up.
+     Until someone points, it walks through the projects by itself. */
+  #skills h2{margin-bottom:8px}
+  .skHint{margin:0 0 34px;color:#8d96a6;font-size:15px}
+  .skWrap{display:grid;gap:30px}
+  .skProj{display:grid;gap:12px}
+  .skG{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .skG>span{width:100%;font-size:13px;letter-spacing:.06em;color:#8d96a6;margin-bottom:2px}
+  .skP,.skT{font:inherit;cursor:pointer;border-radius:999px;transition:background .25s,color .25s,border-color .25s,opacity .25s,transform .25s,box-shadow .25s}
+  .skP{font-size:15px;font-weight:600;padding:7px 15px 7px 13px;color:#f1e6de;background:rgba(255,255,255,.04);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent)}
+  .skP:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+  .skills{display:grid;grid-template-columns:150px 1fr;gap:12px 24px;align-items:center}
+  .skK{font-weight:700;font-size:15px;color:#c9cfda}
+  .skV{display:flex;flex-wrap:wrap;gap:8px}
+  .skT{font-size:15px;padding:6px 13px;color:#dfe3ea;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  /* something is pointed at: the rest steps back */
+  .skWrap.hl .skP:not(.lit),.skWrap.hl .skT:not(.lit){opacity:.28}
+  .skP.lit{background:var(--c);color:#14183a;border-color:var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
+  .skP.lit:before{background:#14183a}
+  .skT.lit{background:#f1e6de;color:#1c222e;border-color:#f1e6de;transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .skT.lit.hot{background:var(--hc,#d9a441);border-color:var(--hc,#d9a441)}
   #contact{text-align:left}
   #contact .big{font-size:clamp(30px,4vw,56px);font-weight:700;line-height:1.3;margin:0 0 30px;letter-spacing:-.02em}
   #contact .links{font-size:20px;display:grid;gap:8px}
   footer{padding:40px clamp(24px,6vw,96px);font-size:13px;color:var(--sub)}
-  @media (max-width:860px){.cards{grid-template-columns:1fr}.skills{grid-template-columns:1fr}#headline{width:88vw}}
+  @media (max-width:860px){.cards{grid-template-columns:1fr}.skills{grid-template-columns:1fr;gap:8px}.skK{margin-top:8px}#headline{width:88vw}}
   /* ===== monitor output screen (below CONTACT) ===== */
   #monitor{padding:40px clamp(24px,6vw,96px) 120px}
   .crt{position:relative;max-width:880px;margin:0 auto;background:#1b1714;border-radius:22px;padding:22px;box-shadow:0 30px 60px -30px rgba(42,34,29,.55)}
@@ -717,20 +736,28 @@
 <!-- ================= SKILLS ================= -->
 <section class="block edge" id="skills">
   <h2 data-k="skills.title">다루는 기술</h2>
-  <div class="skills">
-    <div class="k" data-k="s1k">Backend</div><div data-k="s1v">Java · Spring Boot · MyBatis · Node.js · Kafka · Redis</div>
-    <div class="k" data-k="s2k">Frontend</div><div data-k="s2v">React · TypeScript · Next.js · Vue.js · Tailwind</div>
-    <div class="k" data-k="s3k">Data</div><div data-k="s3v">MySQL · Oracle · PostgreSQL (Supabase)</div>
-    <div class="k" data-k="s4k">Infra</div><div data-k="s4v">Docker · Cloudflare (Pages · R2 · Tunnel) · GitHub Actions · Tomcat</div>
-    <div class="k" data-k="s5k">Blockchain</div><div data-k="s5v">Hyperledger Besu · web3j · Solidity</div>
-    <div class="k" data-k="s6k">AI</div><div data-k="s6v">Claude Code · Codex · LLM 분류 · 근거 기반 검색(RAG)</div>
-    <div class="k" data-k="s7k">Quality</div><div data-k="s7v">Vitest · Playwright · axe 접근성 검사 · gitleaks</div>
+  <p class="skHint">프로젝트나 기술에 마우스를 올리면 서로 이어진 것이 밝아집니다.</p>
+  <div class="skWrap">
+    <div class="skProj">
+      <div class="skG"><span>경력</span><button type="button" class="skP" data-id="hg" style="--c:#ffd23f">프로젝트 한강</button><button type="button" class="skP" data-id="jv" style="--c:#ff5d5d">JUVIS</button><button type="button" class="skP" data-id="cap" style="--c:#ea002c">SKT AWS 5GX CAP</button><button type="button" class="skP" data-id="wp" style="--c:#2a9cf0">웨더퐁</button><button type="button" class="skP" data-id="moj" style="--c:#8fb3ff">전자발찌 연구과제</button><button type="button" class="skP" data-id="rts" style="--c:#f47725">RTS/UCMS 로밍</button></div>
+      <div class="skG"><span>AI 에이전트와 만든 서비스</span><button type="button" class="skP" data-id="led" style="--c:#d9a441">같이가계부</button><button type="button" class="skP" data-id="algo" style="--c:#d9a441">AlGO CARE</button><button type="button" class="skP" data-id="adm" style="--c:#d9a441">새날 업무관리 어드민</button><button type="button" class="skP" data-id="snad" style="--c:#d9a441">새날기획 홈페이지</button></div>
+    </div>
+    <div class="skills">
+      <div class="skK">Backend</div><div class="skV"><button type="button" class="skT" data-p="hg jv cap wp moj rts">Java</button><button type="button" class="skT" data-p="hg">Spring Boot</button><button type="button" class="skT" data-p="hg">MyBatis</button><button type="button" class="skT" data-p="wp">Node.js</button><button type="button" class="skT" data-p="hg wp">Kafka</button><button type="button" class="skT" data-p="hg wp">Redis</button></div>
+      <div class="skK">Frontend</div><div class="skV"><button type="button" class="skT" data-p="hg jv">React</button><button type="button" class="skT" data-p="hg led algo">TypeScript</button><button type="button" class="skT" data-p="led algo adm snad">Next.js</button><button type="button" class="skT" data-p="cap">Vue.js</button><button type="button" class="skT" data-p="led">Tailwind</button></div>
+      <div class="skK">Data</div><div class="skV"><button type="button" class="skT" data-p="hg">MySQL</button><button type="button" class="skT" data-p="">Oracle</button><button type="button" class="skT" data-p="led adm algo">PostgreSQL (Supabase)</button></div>
+      <div class="skK">Infra</div><div class="skV"><button type="button" class="skT" data-p="led adm">Docker</button><button type="button" class="skT" data-p="led snad">Cloudflare (Pages · R2 · Tunnel)</button><button type="button" class="skT" data-p="led">GitHub Actions</button><button type="button" class="skT" data-p="hg">Tomcat</button></div>
+      <div class="skK">Blockchain</div><div class="skV"><button type="button" class="skT" data-p="hg">Hyperledger Besu</button><button type="button" class="skT" data-p="hg">web3j</button><button type="button" class="skT" data-p="hg">Solidity</button></div>
+      <div class="skK">AI</div><div class="skV"><button type="button" class="skT" data-p="led algo adm snad">Claude Code</button><button type="button" class="skT" data-p="led algo adm snad">Codex</button><button type="button" class="skT" data-p="led">LLM 분류</button><button type="button" class="skT" data-p="algo">근거 기반 검색(RAG)</button></div>
+      <div class="skK">Quality</div><div class="skV"><button type="button" class="skT" data-p="led">Vitest</button><button type="button" class="skT" data-p="led snad">Playwright</button><button type="button" class="skT" data-p="snad">axe 접근성 검사</button><button type="button" class="skT" data-p="led algo adm snad">gitleaks</button></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= CONTACT ================= -->
 <section class="block edge" id="contact">
-  <p class="big" data-k="contact.big">"왜"부터 함께 고민할
+  <p class="big" data-k="contact.big">"왜"부터 함께 고민하는
+사람을 향한 호기심이 많은
 개발자가 필요하다면.</p>
   <div class="links">
     <div><a data-k="contact.mail" href="mailto:mooneknow@naver.com">mooneknow@naver.com</a></div>
@@ -992,6 +1019,24 @@ onScroll();
     {shown=true;work.classList.add('gOn');timer=setTimeout(()=>work.classList.add('gOpen'),1100);}
     else if(!e.isIntersecting&&shown){shown=false;clearTimeout(timer);work.classList.remove('gOn','gOpen');}
   },{threshold:Array.from({length:21},(_,i)=>i/20)}).observe(work);}}
+// ================= SKILLS: tech ↔ career =================
+{const wrap=document.querySelector('.skWrap');if(wrap){
+ const projs=[...wrap.querySelectorAll('.skP')],techs=[...wrap.querySelectorAll('.skT')];
+ const used=t=>t.dataset.p.split(' ').filter(Boolean);
+ function clear(){wrap.classList.remove('hl');[...projs,...techs].forEach(e=>{e.classList.remove('lit','hot');e.style.removeProperty('--hc');});}
+ function fromProject(p){clear();wrap.classList.add('hl');p.classList.add('lit');const c=getComputedStyle(p).getPropertyValue('--c');
+   techs.forEach(t=>{if(used(t).includes(p.dataset.id)){t.classList.add('lit','hot');t.style.setProperty('--hc',c);}});}
+ function fromTech(t){clear();wrap.classList.add('hl');t.classList.add('lit');const ids=used(t);projs.forEach(p=>{if(ids.includes(p.dataset.id))p.classList.add('lit');});}
+ // walks through the projects on its own while the section is on screen, until someone points at something
+ let auto=0,i=0,touched=false;
+ const step=()=>{fromProject(projs[i%projs.length]);i++;};
+ const start=()=>{if(!touched&&!auto&&!matchMedia('(prefers-reduced-motion: reduce)').matches){step();auto=setInterval(step,1800);}};
+ const stop=()=>{clearInterval(auto);auto=0;};
+ new IntersectionObserver(es=>{if(es[0].isIntersecting)start();else{stop();if(!touched)clear();}},{threshold:.4}).observe(wrap);
+ const own=()=>{touched=true;stop();};
+ projs.forEach(p=>{p.addEventListener('pointerenter',()=>{own();fromProject(p);});p.addEventListener('focus',()=>{own();fromProject(p);});p.addEventListener('click',()=>{own();fromProject(p);});});
+ techs.forEach(t=>{t.addEventListener('pointerenter',()=>{own();fromTech(t);});t.addEventListener('focus',()=>{own();fromTech(t);});t.addEventListener('click',()=>{own();fromTech(t);});});
+ wrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear();});}}
 // ================= CAREER: vertical scroll → one panel hands over to the next =================
 // Panels are stacked. Each one comes in from the right, or from the top when it says data-enter="top"
 // (프로젝트 한강 → JUVIS drops down from above); the one in front is pushed out the opposite way.
