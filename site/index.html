@@ -65,13 +65,21 @@
   #line .ln.next{position:absolute;left:0;top:0;width:100%;opacity:0}
   #line .c{display:inline-block;white-space:pre;will-change:opacity,transform,filter}
   #line .m{display:inline-block;white-space:pre;overflow:hidden;vertical-align:bottom}
-  #hint{position:absolute;left:clamp(24px,6vw,96px);bottom:76px;font-size:13px;color:var(--sub);z-index:5;transition:opacity .3s}
-  /* shortcuts so visitors can skip the intro */
-  #jump{position:absolute;left:clamp(24px,6vw,96px);bottom:28px;z-index:6;display:flex;gap:10px}
-  #jump a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:rgba(255,250,247,.85);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
-  #jump a:hover{background:#fff}
-  #heroSticky.qcursor #jump a{cursor:pointer}
-  @media (max-width:860px) and (orientation:portrait){#headline{top:clamp(72px,11vh,110px)}#line{font-size:clamp(36px,10vw,53px);min-height:2.6em}#hint{display:none}}
+  /* "scroll down" cue: three chevrons that light up one after another like a turn signal.
+     Mouse: it is the cursor itself until the visitor starts scrolling. Touch screens: it sits at the bottom centre. */
+  .cue{display:flex;flex-direction:column;align-items:center}
+  .cue i{display:block;width:18px;height:18px;margin-top:-6px;border-right:4px solid currentColor;border-bottom:4px solid currentColor;
+    transform:rotate(45deg);opacity:0;animation:cue 1.4s ease-in-out infinite}
+  .cue i:nth-child(2){animation-delay:.18s}.cue i:nth-child(3){animation-delay:.36s}
+  @keyframes cue{0%{opacity:0}25%{opacity:1}60%{opacity:.15}100%{opacity:0}}
+  #qc .cue{display:none}
+  #qc .cue i{width:26px;height:26px;margin-top:-9px;border-width:0 6px 6px 0}
+  #qc.down span{display:none}
+  #qc.down .cue{display:flex}
+  #scrollCue{display:none;position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:6;color:var(--ink);transition:opacity .3s}
+  @media (hover:none){#scrollCue{display:flex}}
+  @media (prefers-reduced-motion:reduce){.cue i{animation:none;opacity:.8}}
+  @media (max-width:860px) and (orientation:portrait){#headline{top:clamp(72px,11vh,110px)}#line{font-size:clamp(36px,10vw,53px);min-height:2.6em}}
   #heroSticky.tall #stage>img:first-child{-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
   /* hero sentence editor (edit mode only) */
   #heroEdit{display:none;position:fixed;left:16px;bottom:16px;z-index:50;background:rgba(255,255,255,.95);border-radius:12px;
@@ -328,10 +336,9 @@
   <div id="headline">
     <div id="line" aria-live="polite"></div>
   </div>
-  <div id="hint" data-k="hero.hint">휠을 천천히 내려 보세요 ↓</div>
-  <nav id="jump" aria-label="바로 가기"><a href="#work">프로젝트 보기</a><a href="#contact">연락하기</a></nav>
+  <div id="scrollCue" class="cue" aria-hidden="true"><i></i><i></i><i></i></div>
 </div></section>
-<div id="qc"><span>?</span></div>
+<div id="qc"><span>?</span><b class="cue" aria-hidden="true"><i></i><i></i><i></i></b></div>
 <div id="heroEdit"><b>첫 화면 문장 (휠 순서)</b><ol>
   <li data-k="hero.s1">Start with ?</li>
   <li data-k="hero.s2">"왜"를 생각합니다.</li>
@@ -606,7 +613,7 @@ if(EDIT){
 
 // ================= hero: scroll-driven sentences =================
 const hero=document.getElementById('hero'),sticky=document.getElementById('heroSticky'),stage=document.getElementById('stage');
-const lineEl=document.getElementById('line'),hint=document.getElementById('hint');
+const lineEl=document.getElementById('line'),scrollCue=document.getElementById('scrollCue');
 const SRC=[1,2,3,4,5,6].map(n=>document.querySelector(`[data-k="hero.s${n}"]`));
 const N=SRC.length;
 const txt=k=>SRC[k].innerText.replace(/\n+$/,'');
@@ -649,7 +656,7 @@ function render(p){ // p: 0..N (sentence index + local progress)
 let lastBang=false;
 function onScroll(){const r=hero.getBoundingClientRect(),total=hero.offsetHeight-innerHeight;
   const prog=clamp(-r.top/total);const p=prog*N*0.999;const k=render(p);
-  hint.style.opacity=p<0.15?1:0;
+  const down=p<0.15;scrollCue.style.opacity=down?1:0;qc.classList.toggle('down',down); // arrow cursor until scrolling starts
   const bang=p>=2.5;                 // sentence 3 fully revealed → realization
   setGlyph(bang?'!':'?');qc.classList.toggle('think',!bang&&p>=1);
   if(bang&&!lastBang&&r.bottom>innerHeight*0.5)aha();lastBang=bang;
@@ -679,7 +686,6 @@ function aha(){if(performance.now()-ahaAt<4000)return;ahaAt=performance.now();
 let headT,headBackAt=0;
 sticky.classList.add('qcursor');
 // skipping the intro with a shortcut should not set off the realization on the way down
-document.querySelectorAll('#jump a').forEach(a=>a.addEventListener('click',()=>{ahaAt=performance.now();}));
 sticky.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;qc.style.left=mx+'px';qc.style.top=my+'px';qc.classList.add('show');});
 sticky.addEventListener('mouseleave',()=>qc.classList.remove('show'));
 
