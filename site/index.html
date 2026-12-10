@@ -936,10 +936,19 @@ onScroll();
  const cv=panel.querySelector('.cvFlakes'),ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let flakes=[],raf=0,last=0,W=0,H=0,dpr=1;
  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-   const n=Math.round(W*H/9000);flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.8,v:25+Math.random()*45,s:Math.random()*6.28,w:.4+Math.random()*1.2}));};
+   const n=Math.round(W*H/9000);flakes=Array.from({length:n},()=>{const c=Math.random()<.35;   // about a third are six-armed crystals, the rest soft dots
+     return {x:Math.random()*W,y:Math.random()*H,c,r:c?4+Math.random()*6:1+Math.random()*2.8,v:c?18+Math.random()*30:25+Math.random()*45,s:Math.random()*6.28,w:.4+Math.random()*1.2,a:Math.random()*6.28,spin:(Math.random()-.5)*1.2};});};
+ // one crystal drawn once, then stamped for every crystal flake
+ const crystal=document.createElement('canvas');crystal.width=crystal.height=64;
+ {const g=crystal.getContext('2d');g.translate(32,32);g.strokeStyle='#fff';g.lineCap='round';g.shadowColor='rgba(255,255,255,.8)';g.shadowBlur=3;
+  for(let i=0;i<6;i++){g.save();g.rotate(i*Math.PI/3);g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.lineTo(0,-27);g.stroke();
+    g.lineWidth=2.4;for(const [y,l] of [[-11,7],[-19,6]]){g.beginPath();g.moveTo(0,y);g.lineTo(-l,y-l);g.moveTo(0,y);g.lineTo(l,y-l);g.stroke();}
+    g.restore();}
+  g.beginPath();g.arc(0,0,3.5,0,6.283);g.fillStyle='#fff';g.fill();}
  function frame(t){raf=0;const dt=last?Math.min(.05,(t-last)/1000):.016;last=t;ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.9)';
    for(const f of flakes){f.y+=f.v*dt;f.s+=f.w*dt;f.x+=Math.sin(f.s)*14*dt;if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
-     ctx.globalAlpha=.45+f.r/5.6;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}
+     if(f.c){f.a+=f.spin*dt;ctx.globalAlpha=.75;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.a);const d=f.r*2.4;ctx.drawImage(crystal,-d/2,-d/2,d,d);ctx.restore();}
+     else{ctx.globalAlpha=.45+f.r/5.6;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}}
    if(panel.classList.contains('on'))raf=requestAnimationFrame(frame);else{ctx.clearRect(0,0,W,H);last=0;}}
  if(!reduce){new MutationObserver(()=>{if(panel.classList.contains('on')&&!raf){if(!W)size();last=0;raf=requestAnimationFrame(frame);}}).observe(panel,{attributes:true,attributeFilter:['class']});
    addEventListener('resize',()=>{if(W)size();});}}}
