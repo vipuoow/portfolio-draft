@@ -49,7 +49,7 @@
 
 
   /* ---------- hero (scroll-driven) ---------- */
-  #hero{position:relative;height:calc(100vh + 6 * 90vh)} /* 90vh of scrolling per sentence */
+  #hero{position:relative;height:calc(100vh + 6 * 117vh)} /* 117vh of scrolling per sentence */
   #heroSticky{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden}
   #stage{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0}
   #stage img,#stage svg,.layer{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
@@ -657,10 +657,7 @@ function render(p){ // p: 0..N (sentence index + local progress)
     if(nx)nx.style.opacity=inA.toFixed(3);
     if(REDUCE)return k;
     now.style.transform=`translateY(${(-io*0.8).toFixed(3)}em)`;now.style.filter=`blur(${(io*2).toFixed(1)}px)`;
-    if(nx){nx.style.transform=`translateY(${((1-io)*0.8).toFixed(3)}em)`;nx.style.filter=`blur(${((1-inA)*2).toFixed(1)}px)`;}
-    // a small "done" beat when the last letter fills: the sentence settles with a soft lift and back
-    const done=clamp((u-FILL_END)/0.08),beat=Math.sin(Math.PI*done)*(u<PUSH_AT?1:0);
-    if(t===0)now.style.transform=`translateY(${(-beat*0.06).toFixed(3)}em)`;}
+    if(nx){nx.style.transform=`translateY(${((1-io)*0.8).toFixed(3)}em)`;nx.style.filter=`blur(${((1-inA)*2).toFixed(1)}px)`;}}
   else{const t=clamp(u/0.7);const del=clamp(t/0.5),add=clamp((t-0.45)/0.55);
     lineEl.querySelectorAll('.m').forEach(m=>{const c=m.firstElementChild,w=m.dataset.w||(m.dataset.w=m.scrollWidth);
       if(m.dataset.t==='del'){m.style.maxWidth=(w*(1-del))+'px';c.style.opacity=1-del;c.style.filter=`blur(${del*6}px)`;}
