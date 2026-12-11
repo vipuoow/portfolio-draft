@@ -419,11 +419,11 @@
   @media (prefers-reduced-motion:reduce){.cvP h3,.cvHead p,.cvRow,.cvLead,.cvCos,.cvCurve path{transition:none!important}.cvCurve .flow{animation:none!important}.cvIntro.on .cvStamp{animation:none;opacity:.95;transform:none}.cvIntro.on h2{animation:none}}
   /* ===== ABOUT: 17-second story — a pile of information → think → Claude → sort & send out → errors come back → fixed, out again ===== */
   #about{position:relative}
-  /* chapter 2 fills exactly one screen (nothing else visible) and the page snaps to it when you scroll close */
-  html{scroll-snap-type:y proximity}
+  /* chapter 2 fills exactly one screen (nothing else visible). No CSS scroll-snap: with chapter 2 as the only snap point,
+     small wheel steps past it kept snapping back, so you could not scroll on. Arriving from chapter 1 is aligned by the JS catch below. */
   /* the next chapter's brush edge overlaps the bottom of this one, so the section is one screen + that edge, keeping the edge below the fold */
   #about{--pt:clamp(36px,6svh,72px);--pb:clamp(10px,1.5svh,20px);--cap:clamp(30px,3.3vw,46px);
-    scroll-snap-align:start;scroll-snap-stop:normal;min-height:calc(100svh + clamp(36px,5.5vw,80px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+    min-height:calc(100svh + clamp(36px,5.5vw,80px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
     padding:var(--pt) clamp(16px,3vw,56px) calc(var(--pb) + clamp(36px,5.5vw,80px))!important}
   .aiCap{min-height:2.7em;margin:0 0 16px;text-align:center;font-size:var(--cap);font-weight:500;line-height:1.35;letter-spacing:-.025em;color:rgba(47,58,79,.6)}
   .aiCap strong{font-weight:800;color:var(--ink)}
